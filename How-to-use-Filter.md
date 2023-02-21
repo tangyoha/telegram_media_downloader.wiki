@@ -85,7 +85,7 @@ The file size is not enough, but the tag contains #My Favorite, and it can also 
 
 **Note: If the date does not have a day, it defaults to the 1st, such as 2022.01, which is actually parsed as 2022.01.01 00:00:00**
 
-*Download messages from 2022.01 - 2022.03
+* Download messages from 2022.01 - 2022.03
 
 ```yaml
 chat_id: your_chat_id
