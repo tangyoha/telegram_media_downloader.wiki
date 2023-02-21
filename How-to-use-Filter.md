@@ -70,7 +70,7 @@ download_filter:
 ```yaml
 chat_id: your_chat_id
 download_filter:
-   'your_chat_id': caption == r'#Health Video' or caption == r'.*#My favorite.*'
+   'your_chat_id': caption == r'.*#Health Video.*' or caption == r'.*#My favorite.*'
 ```
 
 **Note: If your configuration contains or conditions, please frame other conditions with `(``)` to avoid logic errors**
