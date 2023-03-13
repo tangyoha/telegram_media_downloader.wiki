@@ -1,7 +1,7 @@
 ## Create the bot
 Chat with https://t.me/BotFather
 1. Type /start
-2. Type /mybots
+2. Type /newbot
 3. Enter the name of the bot you want to create
 4. Save the BotToken
 
