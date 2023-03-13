@@ -50,6 +50,21 @@ Such as `file_size > 1 * 1024` is equivalent to `file_size > 1KB`
 
 ##Note
 
+in `v2.1.4`
+```yaml
+chat:
+ - chat_id: your_chat_id
+ download_filter: your filter
+```
+
+in `v2.1.3`
+```yaml
+chat_id: your_chat_id
+download_filter:
+  'your_chat_id': your filter
+```
+
+
 > Pay attention to the configuration format, : is followed by a bracket
 
 Such as 'mychannel': 'xxxx'
@@ -59,18 +74,14 @@ But 'mychannel':'xxxx' reports an error
 
 * The download message id is 1-900 and the title contains `#My Favorite` and the file size is 1KB-20MB
 
-```yaml
-chat_id: your_chat_id
-download_filter:
-   'your_chat_id': id >= 1 && id <= 900 && caption == r'.*#My favorite.*' && file_size >= 1KB && file_size <= 20MB
+```
+id >= 1 && id <= 900 && caption == r'.*#My favorite.*' && file_size >= 1KB && file_size <= 20MB
 ```
 
 * Download message title contains `#My Favorite` or `#Health Video`
 
-```yaml
-chat_id: your_chat_id
-download_filter:
-   'your_chat_id': caption == r'.*#Health Video.*' or caption == r'.*#My favorite.*'
+```
+caption == r'.*#Health Video.*' or caption == r'.*#My favorite.*'
 ```
 
 **Note: If your configuration contains or conditions, please frame other conditions with `(``)` to avoid logic errors**
@@ -87,34 +98,26 @@ The file size is not enough, but the tag contains #My Favorite, and it can also 
 
 * Download messages from 2022.01 - 2022.03
 
-```yaml
-chat_id: your_chat_id
-download_filter:
-   'your_chat_id': message_date > 2022.01 and message_date < 2022.03
+```
+message_date > 2022.01 and message_date < 2022.03
 ```
 
 * Download the message with the message time of 2022.01.14 - 2022.03.15
 
-```yaml
-chat_id: your_chat_id
-download_filter:
-   'your_chat_id': message_date > 2022.01.14 and message_date < 2022.03.15
+```
+message_date > 2022.01.14 and message_date < 2022.03.15
 ```
 
 * Download the file whose name contains `bios`
 
-```yaml
-chat_id: your_chat_id
-download_filter:
-   'your_chat_id': file_name == r'.*bios.*'
+```
+file_name == r'.*bios.*'
 ```
 
 * Download files whose name does not contain `.bin`
 
-```yaml
-chat_id: your_chat_id
-download_filter:
-   'your_chat_id': file_name != r'.*\.bios'
+```
+file_name != r'.*\.bios'
 ```
 
 **Note: If you need regular matching of some special characters such as `.`, `*`, `+`, etc., you need to add a `\` escape before the character. **
