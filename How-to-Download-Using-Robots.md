@@ -10,6 +10,8 @@ Chat with https://t.me/BotFather
 ## configuration
 in config.yaml
 ```yaml
+api_hash: xxxxx
+api_id: xxxxxx
 bot_token: xxxxxxxx
 ```
 
