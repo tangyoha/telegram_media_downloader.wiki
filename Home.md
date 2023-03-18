@@ -3,6 +3,9 @@ Welcome to the telegram_media_downloader wiki!
 
 ## Get Start
 
+中文教程 []()
+
+
 ### Filter
 * [How to download with filters](https://github.com/tangyoha/telegram_media_downloader/wiki/How-to-use-Filter)
 * [如何使用过滤器下载](https://github.com/tangyoha/telegram_media_downloader/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%BF%87%E6%BB%A4%E5%99%A8)
