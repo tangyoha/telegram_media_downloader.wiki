@@ -84,7 +84,7 @@ id >= 1 && id <= 900 && caption == r'.*#My favorite.*' && file_size >= 1KB && fi
 caption == r'.*#Health Video.*' or caption == r'.*#My favorite.*'
 ```
 
-**Note: If your configuration contains or conditions, please frame other conditions with `(``)` to avoid logic errors**
+**Note: If your configuration contains or conditions, please frame other conditions with `(` `)` to avoid logic errors**
 
 * example: You want to download a file with a size of 10MB - 100MB and the title contains #Three-body or #My favorite
 
