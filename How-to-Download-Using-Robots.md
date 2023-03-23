@@ -31,7 +31,7 @@ Type /help
 3. Download all messages starting from the 0th message
 /download https://t.me/12000000
 
-4. The download starts from the 2nd message and ends with 100
+4. The download starts from the 2nd message
 /download https://t.me/12000000 2
 
 5. The download starts from the 2nd message and ends with 100
