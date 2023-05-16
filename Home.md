@@ -3,7 +3,7 @@ Welcome to the telegram_media_downloader wiki!
 
 ## Get Start
 
-[中文教程Window安装教程](https://github.com/tangyoha/telegram_media_downloader/wiki/%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B)
+[Window中文安装教程](https://github.com/tangyoha/telegram_media_downloader/wiki/%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B)
 
 [Docker教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)
 
