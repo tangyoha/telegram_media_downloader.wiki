@@ -3,13 +3,13 @@ Welcome to the telegram_media_downloader wiki!
 
 ## Get Start
 
-[中文教程](https://github.com/tangyoha/telegram_media_downloader/wiki/%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B)
+[中文教程Window安装教程](https://github.com/tangyoha/telegram_media_downloader/wiki/%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B)
 
 [Docker教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)
 
 ### Filter
 * [How to download with filters](https://github.com/tangyoha/telegram_media_downloader/wiki/How-to-use-Filter)
-* [如何使用过滤器下载](https://github.com/tangyoha/telegram_media_downloader/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%BF%87%E6%BB%A4%E5%99%A8)
+* [如何使用过滤下载](https://github.com/tangyoha/telegram_media_downloader/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%BF%87%E6%BB%A4%E5%99%A8)
 
 
 ### Bot
@@ -18,6 +18,7 @@ Welcome to the telegram_media_downloader wiki!
 
 
 ### Rclone
+* [Rclone中文教程](https://github.com/tangyoha/telegram_media_downloader/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8Rclone%E4%B8%8A%E4%BC%A0%E7%BD%91%E7%9B%98)
 * [How to use rclone](https://github.com/tangyoha/telegram_media_downloader/wiki/Rclone)
 
 
