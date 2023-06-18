@@ -7,6 +7,8 @@ Welcome to the telegram_media_downloader wiki!
 
 [Docker教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)
 
+[使用群晖的docker安装 telegram_media_downloader](https://github.com/tangyoha/telegram_media_downloader/wiki/%E4%BD%BF%E7%94%A8%E7%BE%A4%E6%99%96%E7%9A%84docker%E5%AE%89%E8%A3%85-telegram_media_downloader)
+
 ### Filter
 * [How to download with filters](https://github.com/tangyoha/telegram_media_downloader/wiki/How-to-use-Filter)
 * [如何使用过滤下载](https://github.com/tangyoha/telegram_media_downloader/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%BF%87%E6%BB%A4%E5%99%A8)
