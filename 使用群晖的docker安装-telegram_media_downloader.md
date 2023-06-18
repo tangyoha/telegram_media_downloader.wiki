@@ -1,4 +1,4 @@
-## 使用群晖的docker安装 telegram_media_downloader
+> author: [Odin](https://t.me/Odinluo)
 
 相关工程github地址 https://github.com/tangyoha/telegram_media_downloader
 
