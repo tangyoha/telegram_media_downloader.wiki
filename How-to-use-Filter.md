@@ -110,7 +110,7 @@ download_filter:
 
 **Note: If your configuration contains or conditions, please frame other conditions with `(` `)` to avoid logic errors**
 
-* example: You want to download a file with a size of 10MB - 100MB and the title contains #三身or #我最喜欢
+* example: You want to download a file with a size of 10MB - 100MB and the title contains #Three-body or #My favorite
 
    * 1."file_size > 10MB and file_size < 100MB and (caption == r'.\*#Three-body.\*' or caption == r'.\*#My favorite.\*')"
 everything is correct
