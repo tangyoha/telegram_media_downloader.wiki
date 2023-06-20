@@ -38,7 +38,7 @@ Such as `file_size > 1 * 1024` is equivalent to `file_size > 1KB`
 ## Support Meta Data
 
 | meta data name | alias | type | unit | supported version | remark |
-| --------------- | --------- | ------------- | --------- - | ------- | ------------ |
+| --------------- | --------- | ------------- | --------- | ------- | ------------ |
 | message_date | | date_time_str | | | message sending time |
 | message_id | id | int | | | message id |
 | message_caption | caption | str | | | message caption content |
