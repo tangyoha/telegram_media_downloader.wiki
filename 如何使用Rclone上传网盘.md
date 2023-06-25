@@ -2,8 +2,13 @@
 > rclone在docker容器中内置了，不需要再额外安装rclone
 
 ### 配置rclone
+使用docker-compose
 ```bash
 docker-compose run --rm telegram_media_downloader /app/rclone/rclone config
+```
+使用docker
+```bash
+docker run -it --rm  -v $HOME/.config/rclone/:$HOME/.config/rclone/ tangyoha/telegram_media_downloader:latest /app/rclone/rclone config 
 ```
 
 ### 配置
