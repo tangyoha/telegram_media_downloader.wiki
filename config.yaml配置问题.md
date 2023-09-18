@@ -7,5 +7,5 @@ media_types:
 - photo
 - video
 - voice
-- animation
+- animation #gif
 ```
