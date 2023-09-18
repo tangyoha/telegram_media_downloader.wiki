@@ -23,7 +23,7 @@ Welcome to the telegram_media_downloader wiki!
 * [如何使用Rclone上传网盘](https://github.com/tangyoha/telegram_media_downloader/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8Rclone%E4%B8%8A%E4%BC%A0%E7%BD%91%E7%9B%98)
 * [How to use rclone](https://github.com/tangyoha/telegram_media_downloader/wiki/Rclone)
 
-
-
+### 配置问题
+* [config.yaml配置问题](https://github.com/tangyoha/telegram_media_downloader/wiki/config.yaml%E9%85%8D%E7%BD%AE%E9%97%AE%E9%A2%98)
 
 
