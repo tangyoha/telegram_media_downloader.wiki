@@ -113,7 +113,7 @@ proxy:
 1. 运行程序
 
 ![image](https://github.com/tangyoha/telegram_media_downloader/assets/39958403/91783292-7a38-49c9-800d-a41884e00a3e)
-```
+
 
 2. 运行后
 >如果运行后没有出现下面这个图的提示，请检查你的代理是否有问题
