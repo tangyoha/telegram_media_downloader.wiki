@@ -76,7 +76,7 @@ bot_token:
 ```shell
 
 
-# 如果没有启动docker，必须手动启动镜像
+# 群晖界面上启动telegram_media_downloader镜像，群晖不需要执行这个， 如果没有启动docker，必须手动启动镜像
 cd /root/app/ && docker run -itd   --name telegram_media_downloader     -v ./config.yaml:/app/config.yaml  -v ./sessions/:/app/sessions  tangyoha/telegram_media_downloader:latest
 
 sudo docker start -i telegram_downloader
