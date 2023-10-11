@@ -76,7 +76,7 @@ bot_token:
 ```shell
 
 cd /roo/app/
-
+# 如果没有启动docker，必须手动启动镜像
 docker run -itd   --name telegram_media_downloader     -v ./config.yaml:/app/config.yaml  -v ./sessions/:/app/sessions  tangyoha/telegram_media_downloader:latest
 
 sudo docker start -i telegram_downloader
