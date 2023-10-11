@@ -74,6 +74,11 @@ bot_token:
 接下来你需要打开你群晖的SSH，用PUTTY进入SSH界面，然后以交互式的方式运行容器，我的容器名称是 telegram_downloader 
 
 ```shell
+
+cd /roo/app/
+
+docker run -itd   --name telegram_media_downloader     -v ./config.yaml:/app/config.yaml  -v ./sessions/:/app/sessions  tangyoha/telegram_media_downloader:latest
+
 sudo docker start -i telegram_downloader
 ```
 
