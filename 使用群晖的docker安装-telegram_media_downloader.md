@@ -77,9 +77,9 @@ bot_token:
 
 
 #如果没有启动docker，必须手动启动镜像
-#目录改成你放config.yaml的位置
-cd /root/app/
-docker run -itd   --name telegram_media_downloader     -v ./config.yaml:/app/config.yaml  -v ./sessions/:/app/sessions  tangyoha/telegram_media_downloader:latest
+#目录改成你放config.yaml的位置，这里用/docker/tg-downloader/
+cd /docker/tg-downloader/
+docker run -itd   --name telegram_media_downloader     -v /docker/tg-downloader/config.yaml:/app/config.yaml  -v /docker/tg-downloader/sessions/:/app/sessions  tangyoha/telegram_media_downloader:latest
 
 sudo docker start -i telegram_downloader
 ```
