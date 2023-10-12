@@ -15,7 +15,7 @@
 4. 保存BotToken,替换下一个步骤里面的bot_token
 
 ### 配置配置文件
-
+> 这里的api_hash，api_id是可以直接使用的
 
 ```yaml
 api_hash: 6dc06adcb5961d617c347d7776d2ec76
