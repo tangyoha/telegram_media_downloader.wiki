@@ -155,7 +155,7 @@ file_extension == r'(mp4|mp3)'
 * Download files with file type `video` or `audio`
 
 ```
-media_type == r'(video|audio)
+media_type == r'(video|audio)'
 ```
 
 ## Other
