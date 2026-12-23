@@ -2,7 +2,7 @@
 
 [English](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery-EN) · [首页](https://github.com/tangyoha/telegram_media_downloader/wiki/Home) · [3.0 升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0) · [配置](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration) · [下载任务](https://github.com/tangyoha/telegram_media_downloader/wiki/Download-Guide)
 
-完整的平台升级流程见 [3.0 升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0)。这里处理升级、断电或重启后最常见的问题。下文的任务恢复规则适用于 **v3.0.0**。Docker Bridge 的说明只适用于包含该改动的后续源码构建。
+完整的平台升级流程见 [3.0 升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0)。这里处理升级、断电或重启后最常见的问题。Docker Bridge 的说明适用于 3.0.1。已有 3.0.0 Host 部署沿用原网络和挂载。
 
 ## 先保护还能恢复的内容
 
@@ -20,10 +20,10 @@
 
 ## 找回管理密码或打开正确的页面
 
-- **后续预览版全新安装**。各平台首次正常启动会生成两个 YAML 文件和随机 8 位 Web 管理密码。在工作目录的 `config.yaml` 中查看 `web_login_secret`，Docker 快速部署查看宿主机的 `./settings/config.yaml`。Web 改密最少 8 个字符。已有用户的管理密码保持不变。
-- **已发布的 v3.0.0**。首次安装使用模板并手动设置管理密码，Web 改密最少 12 个字符。管理密码和 Telegram 两步验证密码分开使用。
-- **浏览器没有打开**。预览版 Windows 免安装包会尝试自动打开浏览器。若需手动访问，原生或源码新安装使用 `127.0.0.1`，优先端口为 5000。若首次启动时端口被占用，以启动提示和 `web_port` 为准。Docker Bridge 查看宿主机的发布端口。
-- **检测到旧数据但缺少配置**。预览版发现旧进度、Bot 配置或非空会话目录时，会停止自动初始化。检查工作目录、配置目录和挂载，从备份找回原文件。已有空白或损坏的 `config.yaml` 也不会被自动替换。请勿通过删除旧数据来重新生成密码。
+- **3.0.1 全新安装**。各平台首次正常启动会生成两个 YAML 文件和随机 8 位 Web 管理密码。在工作目录的 `config.yaml` 中查看 `web_login_secret`，Docker 快速部署查看宿主机的 `./settings/config.yaml`。Web 改密最少 8 个字符。已有用户的管理密码保持不变。
+- **旧版 3.0.0**。首次安装使用模板并手动设置管理密码，Web 改密最少 12 个字符。管理密码和 Telegram 两步验证密码分开使用。
+- **浏览器没有打开**。3.0.1 Windows 免安装包会尝试自动打开浏览器。若需手动访问，原生或源码新安装使用 `127.0.0.1`，优先端口为 5000。若首次启动时端口被占用，以启动提示和 `web_port` 为准。Docker Bridge 查看宿主机的发布端口。
+- **检测到旧数据但缺少配置**。3.0.1 发现旧进度、Bot 配置或非空会话目录时，会停止自动初始化。检查工作目录、配置目录和挂载，从备份找回原文件。已有空白或损坏的 `config.yaml` 也不会被自动替换。请勿通过删除旧数据来重新生成密码。
 
 ## 重启后任务去哪了
 
@@ -80,7 +80,7 @@ chat:
 | 正文或说明过长 | 按实际发送账号核对原文、格式实体和追加内容的总长度。复制或重传超限时会报错 |
 | 撤权再授权后监听暂停 | 检查规则是否形成转发环。涉及的规则暂停并保留读取位置。Bot 使用 `/stop` 移除冲突规则，再重启或重新注册。含日期字样的旧条件可能已被改写，需对照原文手动校正 |
 
-**上传后本地文件还在**。3.0.0 默认保留 Telegram 重传副本。旧版本省略 `after_upload_telegram_delete` 时可能会清理。如需延续清理行为，显式使用 YAML 布尔值 `true`。即使已确认上传，缺少身份凭证的旧文件仍会保留。网盘清理使用独立的 `upload_drive.after_upload_file_delete`。rclone 无法核对同名文件时也会保留本地副本。见 [rclone](https://github.com/tangyoha/telegram_media_downloader/wiki/如何使用Rclone上传网盘)。
+**上传后本地文件还在**。从 3.0.0 起默认保留 Telegram 重传副本。旧版本省略 `after_upload_telegram_delete` 时可能会清理。如需延续清理行为，显式使用 YAML 布尔值 `true`。即使已确认上传，缺少身份凭证的旧文件仍会保留。网盘清理使用独立的 `upload_drive.after_upload_file_delete`。rclone 无法核对同名文件时也会保留本地副本。见 [rclone](https://github.com/tangyoha/telegram_media_downloader/wiki/如何使用Rclone上传网盘)。
 
 **Bot 直接收到同名附件**。遇到同名、同大小的文件时，程序先下载到私有临时目录逐块比较。内容相同才跳过，冲突时会报错并保留旧文件。
 
@@ -94,25 +94,25 @@ chat:
 
 单文件挂载中断时，`/state` 可能留有私有的 `.yaml-*.pending` 恢复记录。容器入口会先尝试恢复。遇到 `yaml_recovery_required` 或人工编辑冲突，停机后一起备份原文件和恢复记录，核对挂载、权限及差异。不要直接删除恢复记录或把它公开。
 
-若仍使用两个单文件挂载，需要原子替换时，先停机并将两个 YAML 一起迁入宿主机 `settings/`。将 Compose 的两条单文件挂载替换为 `./settings:/app/settings`，保留其他挂载。给服务设置 `TMD_CONFIG_DIR=/app/settings`。终端登录参数同步改为 `--config /app/settings/config.yaml`。已使用该目录挂载的预览版快速部署无需重复迁移。
+若仍使用两个单文件挂载，需要原子替换时，先停机并将两个 YAML 一起迁入宿主机 `settings/`。将 Compose 的两条单文件挂载替换为 `./settings:/app/settings`，保留其他挂载。给服务设置 `TMD_CONFIG_DIR=/app/settings`。终端登录参数同步改为 `--config /app/settings/config.yaml`。已使用该目录挂载的3.0.1 快速部署无需重复迁移。
 
 ### 下载完成后无法生成最终文件
 
 先检查磁盘空间和目录写权限。Linux 优先使用禁止覆盖的原子改名。挂载不支持时，下载及摘要文件可改用同目录硬链接。提交过程中断电后，发现多个链接时先停机核对文件身份和摘要，勿直接覆盖或续写。
 
-如果两种操作都不支持，先备份并规划迁移旧文件及断点，使用[可选的命名卷配置](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/docker-compose.media.yaml)。它会将 `/app/downloads` 改为独立卷，旧目录不会自动迁入。迁移完成后，每条 Compose 命令使用与原部署对应的文件组合。以下只检查配置。
+如果两种操作都不支持，先备份并规划迁移旧文件及断点，再启用可选的命名卷。它会将 `/app/downloads` 改为独立卷，旧目录不会自动迁入。单文件安装将 [3.0.1 卷配置](https://raw.githubusercontent.com/tangyoha/telegram_media_downloader/v3.0.1/docker/media.yaml)（[3.0.0 旧版](https://raw.githubusercontent.com/tangyoha/telegram_media_downloader/v3.0.0/docker-compose.media.yaml)）另存为 `docker-compose.yaml` 同目录下的 `docker-compose.media.yaml`。以下只检查配置。
 
 ```sh
 docker compose -f docker-compose.yaml -f docker-compose.media.yaml config --quiet
 ```
 
-上面的命令用于 v3.0.0。使用当前源码时，在项目根目录沿用原来的主文件，在其后加上 `-f docker/media.yaml`。例如，快速启动版可用 `docker compose --project-directory . -f docker/quick.yaml -f docker/media.yaml config --quiet` 检查。后续管理命令也要保留这组参数。具体步骤见 [Docker 教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
+使用完整的 3.0.1 源码时，在项目根目录沿用原来的主文件，在其后加上 `-f docker/media.yaml`。例如，快速启动版可用 `docker compose --project-directory . -f docker/quick.yaml -f docker/media.yaml config --quiet` 检查。后续管理命令也要保留这组参数。具体步骤见 [Docker 教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
 
 ## 升级后无法启动或访问
 
 - **检测到旧用户会话**。停机备份后移开旧的 `media_downloader.session` 及其 `-wal`、`-shm`、`-journal` 辅助文件，保留 Bot 会话和原账本，再登录用户账号。`telegram_user_id` 可限定账号。出现 `account_mismatch` 时核对当前账号、绑定与配置。
 - **配置不兼容**。已识别的旧 `download_engine` 和 `telegram_backend` 值可保留，用户操作仍由 Rust 负责。将 `telegram_schedule: legacy` 改为 `priority` 或 `single`。详见[配置指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration)。
-- **管理页 403**。v3.0.0 使用 Host 网络。后续源码的 Bridge 需要重新构建，核对本机地址、外部端口和容器内监听设置。见[网络教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
+- **管理页 403**。v3.0.0 使用 Host 网络。3.0.1 发布镜像已支持 Bridge。核对本机地址、外部端口和容器内监听设置。见[网络教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
 - **判断故障位置**。`--check-runtime` 在临时目录离线检查模板、Web 资源、Rust 进程、IPC 和加密存储。`/api/health` 仅验证 Web 可达。两者通过后，仍需核对自己的配置、Telegram 登录和一次实际小文件下载。
 
 反馈问题时附上应用版本、平台、部署方式、错误代码及脱敏后的现象。不要附上真实配置、验证码、二维码、会话、密钥、恢复记录或私有链接。

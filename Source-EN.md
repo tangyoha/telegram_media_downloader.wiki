@@ -27,14 +27,14 @@ If `python3` is outside the supported range, install a supported CPython and use
 
 ## 2. Choose a source version
 
-**Published v3.0.0.** Run these commands from the parent directory where you want the project. You can also download and extract [the v3.0.0 source](https://github.com/tangyoha/telegram_media_downloader/tree/v3.0.0) and open the project root containing `media_downloader.py` and `requirements.txt`.
+Download and extract the [source ZIP](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.1.zip) for [release v3.0.1](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1), then open the folder containing `media_downloader.py` and `requirements.txt`. If you use Git, run these commands instead.
 
 ```sh
-git clone --branch v3.0.0 --depth 1 https://github.com/tangyoha/telegram_media_downloader.git tmd-3.0.0
-cd tmd-3.0.0
+git clone --branch v3.0.1 --depth 1 https://github.com/tangyoha/telegram_media_downloader.git tmd-3.0.1
+cd tmd-3.0.1
 ```
 
-**Later preview.** If you already have the preview source that supports automatic setup, go directly to its project root. The command above fetches only the published v3.0.0, which requires manual configuration.
+The [v3.0.0 source archive](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip) requires manual setup. See the v3.0.0 instructions in step 4.
 
 ## 3. Create a virtual environment and check the runtime
 
@@ -51,11 +51,16 @@ python media_downloader.py --check-runtime
 
 - Once activated, use `python -m pip` to install into the interpreter you will run. You can perform the first check before entering any Telegram credentials.
 - `--check-runtime` checks bundled templates, web assets, the Rust worker, IPC and encrypted storage offline in a temporary directory. Look for `"ok": true` and `"network": false`. The check exits without signing in or creating your working configuration.
-- [requirements-rust.txt](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/requirements-rust.txt) pins the engine. Version 3.0.0 uses [tmd-grammers 0.7.0](https://pypi.org/project/tmd-grammers/0.7.0/#files). For other revisions, follow the pin in your local checkout. Rust handles user sign-in, message reads and media transfers. The Bot uses a separate Pyrogram session and falls back to pure Python encryption on Python 3.15.
+- [requirements/engine.txt](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.1/requirements/engine.txt) pins the engine. Version 3.0.1 uses [tmd-grammers 0.7.0](https://pypi.org/project/tmd-grammers/0.7.0/#files). For other revisions, follow the pin in your local checkout. Rust handles user sign-in, message reads and media transfers. The Bot uses a separate Pyrogram session and falls back to pure Python encryption on Python 3.15.
 
 ## 4. Prepare the first launch for your version
 
-### Published v3.0.0
+For a fresh installation of v3.0.1, skip copying templates and go directly to step 5. The first normal launch creates `config.yaml` and `data.yaml`, enables Web and generates a random eight-character management password. It binds only to `127.0.0.1` and tries port 5000 first. If that port is busy on first launch, it picks a free port and saves it in `web_port`.
+
+Existing configuration and passwords are preserved. If the app finds previous progress or sessions but no configuration, automatic setup stops. Restore the original configuration before running again. The minimum length for password changes through the web app is eight characters in v3.0.1 and 12 in v3.0.0.
+
+<details>
+<summary>Manual setup for v3.0.0 only</summary>
 
 For a **fresh installation**, copy both templates in the project root. These commands skip existing files. If you already have progress but cannot find the original configuration, follow [Recovery](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery-EN) first.
 
@@ -74,13 +79,9 @@ web_host: 127.0.0.1
 web_port: 5000
 ```
 
-The release template leaves Web off by default. When enabled, omitting `web_host` binds to all IPv4 interfaces. Keep the example's loopback address for local access only.
+The v3.0.0 template leaves Web off by default. When enabled, omitting `web_host` binds to all IPv4 interfaces. Keep the example's loopback address for local access only.
 
-### Later preview
-
-In a fresh directory without previous settings, progress or sessions, skip copying templates and go directly to step 5. The first normal launch creates `config.yaml` and `data.yaml`, enables Web and generates a random eight-character management password. It binds only to `127.0.0.1` and tries port 5000 first. If that port is busy on first launch, it picks a free port and saves it in `web_port`.
-
-Existing configuration and passwords are preserved. If the app finds previous progress or sessions but no configuration, automatic setup stops. Restore the original configuration before running again. The minimum length for password changes through the web app is eight characters in the preview and 12 in v3.0.0.
+</details>
 
 ## 5. Start the app and download your first file
 
@@ -88,9 +89,9 @@ Existing configuration and passwords are preserved. If the app finds previous pr
 python media_downloader.py
 ```
 
-Keep the terminal open. **For v3.0.0** configured as above, visit [http://127.0.0.1:5000/](http://127.0.0.1:5000/). **The preview source build** prints the actual URL and configuration file path in the terminal. Open that URL manually and look up `web_login_secret` in the working directory's `config.yaml`. The terminal keeps the password private. If you set `TMD_CONFIG_DIR`, follow the displayed path to your configured directory.
+Keep the terminal open. In v3.0.1, open the URL shown in the terminal and find `web_login_secret` in the indicated `config.yaml`. The terminal shows the file location, including any custom `TMD_CONFIG_DIR`, and keeps the password private. With the v3.0.0 example above, open [http://127.0.0.1:5000/](http://127.0.0.1:5000/).
 
-1. Unlock the page and open Settings to enter your [Telegram API ID and API Hash](https://my.telegram.org/apps). For a proxy or remote access, read [Networking](https://github.com/tangyoha/telegram_media_downloader/wiki/Network-EN) first. A remote server's `127.0.0.1` refers to that server. Use an SSH tunnel to reach it.
+1. Unlock the page and select **Set up API credentials** to enter your [Telegram API ID and API Hash](https://my.telegram.org/apps). For a proxy or remote access, read [Networking](https://github.com/tangyoha/telegram_media_downloader/wiki/Network-EN) first. A remote server's `127.0.0.1` refers to that server. Use an SSH tunnel to reach it.
 2. Sign in by QR code or phone, following Telegram's verification prompts. See [First download](https://github.com/tangyoha/telegram_media_downloader/wiki/First-Download-EN) and submit a message link you have permission to access. Files default to `downloads/` under the working directory.
 3. To stop, press `Ctrl+C` in the terminal and wait for progress to be saved. Run `deactivate` to leave the virtual environment. On subsequent launches, return to the same project root and run the following.
 
@@ -108,7 +109,7 @@ For terminal batches only, follow [Configuration](https://github.com/tangyoha/te
 | No matching distribution for `tmd-grammers` | In the activated environment, run `python --version` and `python -m pip --version`. Check the platform, architecture and Linux glibc version. Verify that your package index has the pinned wheel |
 | The engine version does not match | Run `python -m pip show tmd-grammers` and compare the version with your local `requirements/engine.txt` (`requirements-rust.txt` on v3.0.0). Reinstall from the same checkout and virtual environment to avoid mixing builds |
 | Pyrogram installation cannot connect | The dependencies include a pinned GitHub source archive. Check access to both GitHub and PyPI from the installation environment. The Telegram proxy is used at runtime |
-| Missing configuration or files cannot be written | Check the current directory, `TMD_CONFIG_DIR`, permissions and existing progress. The release needs two manually prepared YAML files. See [Recovery](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery-EN) |
+| Missing configuration or files cannot be written | Check the current directory, `TMD_CONFIG_DIR`, permissions and existing progress. Version 3.0.0 requires two manually prepared YAML files. See [Recovery](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery-EN) |
 | The browser cannot connect | Check whether Web is enabled, the actual port and bind address. Another service may use port 5000 on macOS. For existing configurations, edit the port and restart |
 
 <details>

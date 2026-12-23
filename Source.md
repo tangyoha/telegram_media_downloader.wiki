@@ -27,14 +27,14 @@ python3 -VV
 
 ## 2. 选择源码版本
 
-**正式版 v3.0.0**。在准备放置项目的目录运行下列命令。也可以从 [v3.0.0 源码页](https://github.com/tangyoha/telegram_media_downloader/tree/v3.0.0)下载并解压源码，再进入包含 `media_downloader.py` 和 `requirements.txt` 的项目根目录。
+下载[正式版 v3.0.1](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1) 的[源码 ZIP](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.1.zip) 并解压，进入包含 `media_downloader.py` 和 `requirements.txt` 的目录。也可以通过 Git 获取同一版本。
 
 ```sh
-git clone --branch v3.0.0 --depth 1 https://github.com/tangyoha/telegram_media_downloader.git tmd-3.0.0
-cd tmd-3.0.0
+git clone --branch v3.0.1 --depth 1 https://github.com/tangyoha/telegram_media_downloader.git tmd-3.0.1
+cd tmd-3.0.1
 ```
 
-**后续预览版**。如果你已经取得包含自动初始化功能的预览源码，请直接进入那份源码的根目录。上面的命令只会获取正式版 v3.0.0，它要求手动准备配置。
+旧版 [v3.0.0 源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip) 需要手动配置，详见第 4 步。
 
 ## 3. 创建虚拟环境并检查运行环境
 
@@ -51,11 +51,16 @@ python media_downloader.py --check-runtime
 
 - 激活后使用 `python -m pip`，确保安装和运行使用同一个解释器。首次检查前不用填写 Telegram 凭据。
 - `--check-runtime` 在临时目录离线检查内置模板、Web 资源、Rust 进程、IPC 通信和加密存储。输出应有 `"ok": true` 和 `"network": false`。检查结束后进程退出，既不会登录也不会生成工作配置。
-- 项目通过 [requirements-rust.txt](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/requirements-rust.txt) 锁定引擎。v3.0.0 使用 [tmd-grammers 0.7.0](https://pypi.org/project/tmd-grammers/0.7.0/#files)。其他源码版本以本地同名文件为准。用户登录、消息读取和媒体传输由 Rust 引擎处理。Bot 使用独立的 Pyrogram 会话，Python 3.15 下 Bot 使用纯 Python 加密实现。
+- 项目通过 [requirements/engine.txt](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.1/requirements/engine.txt) 锁定引擎。v3.0.1 使用 [tmd-grammers 0.7.0](https://pypi.org/project/tmd-grammers/0.7.0/#files)。其他源码版本以对应版本的依赖文件为准。用户登录、消息读取和媒体传输由 Rust 引擎处理。Bot 使用独立的 Pyrogram 会话，Python 3.15 下 Bot 使用纯 Python 加密实现。
 
 ## 4. 按版本准备首次启动
 
-### 正式版 v3.0.0
+在 v3.0.1 的全新目录中，跳过模板复制，直接执行第 5 步。首次正常启动会创建 `config.yaml` 和 `data.yaml`，启用 Web 并设置随机 8 位管理密码。默认只监听 `127.0.0.1`，优先使用 5000 端口。若首次启动时被占用，程序会选择可用端口并保存到 `web_port`。
+
+已有配置时会保留原文件和管理密码。若发现旧进度或会话却缺少配置，程序会停止自动初始化。找回原配置后再运行。通过 Web 修改管理密码时，v3.0.1 至少需要 8 个字符，v3.0.0 至少需要 12 个字符。
+
+<details>
+<summary>仅适用于旧版 v3.0.0 的手动配置</summary>
 
 在**全新安装**的项目根目录复制两个模板。以下命令会跳过已经存在的文件。若已有进度却找不到原配置，请先按[恢复指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery)处理。
 
@@ -74,13 +79,9 @@ web_host: 127.0.0.1
 web_port: 5000
 ```
 
-正式版模板默认关闭 Web。启用后若省略 `web_host`，会监听所有 IPv4 网卡。只在本机使用时请保留上例的回环地址。
+v3.0.0 模板默认关闭 Web。启用后若省略 `web_host`，会监听所有 IPv4 网卡。只在本机使用时请保留上例的回环地址。
 
-### 后续预览版
-
-在没有旧配置、进度或会话的全新目录中，跳过模板复制，直接执行第 5 步。首次正常启动会创建 `config.yaml` 和 `data.yaml`，启用 Web 并设置随机 8 位管理密码。默认只监听 `127.0.0.1`，优先使用 5000 端口。若首次启动时被占用，程序会选择可用端口并保存到 `web_port`。
-
-已有配置时会保留原文件和管理密码。若发现旧进度或会话却缺少配置，程序会停止自动初始化。找回原配置后再运行。预览版通过 Web 修改管理密码至少需要 8 个字符，正式版 v3.0.0 至少需要 12 个字符。
+</details>
 
 ## 5. 启动并下载第一个文件
 
@@ -88,9 +89,9 @@ web_port: 5000
 python media_downloader.py
 ```
 
-保持终端打开。**v3.0.0** 按上例配置后，在浏览器打开 [http://127.0.0.1:5000/](http://127.0.0.1:5000/)。**预览版源码**会在终端提示实际 Web 地址和配置文件路径。按提示手动打开网址，在工作目录的 `config.yaml` 中查看 `web_login_secret`。终端不会打印管理密码。使用 `TMD_CONFIG_DIR` 时，按提示查阅指定目录中的配置。
+保持终端打开。v3.0.1 会提示实际 Web 地址和配置文件位置。用浏览器打开该地址，在提示的 `config.yaml` 中查找 `web_login_secret`。设置了 `TMD_CONFIG_DIR` 时也按提示路径查找。终端不会打印密码。使用上例配置的 v3.0.0 请打开 [http://127.0.0.1:5000/](http://127.0.0.1:5000/)。
 
-1. 输入管理密码解锁网页，在「设置」填写自己的 [Telegram API ID 和 API Hash](https://my.telegram.org/apps)。需要代理或从其他机器访问时，先读[网络教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。远程服务器上的 `127.0.0.1` 指向服务器自身，可使用 SSH 隧道连接。
+1. 输入管理密码解锁网页，选择「设置应用凭证」填写自己的 [Telegram API ID 和 API Hash](https://my.telegram.org/apps)。需要代理或从其他机器访问时，先读[网络教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。远程服务器上的 `127.0.0.1` 指向服务器自身，可使用 SSH 隧道连接。
 2. 选择扫码或手机号登录，按 Telegram 提示完成验证。查看[第一次下载](https://github.com/tangyoha/telegram_media_downloader/wiki/First-Download)，提交一条有权访问的消息链接。默认文件保存在工作目录的 `downloads/`。
 3. 需要停机时，在终端按 `Ctrl+C`，等待保存进度。退出虚拟环境可执行 `deactivate`。下次回到同一项目根目录，用下列命令启动。
 
@@ -106,9 +107,9 @@ python media_downloader.py
 | 现象 | 检查方法 |
 | --- | --- |
 | 找不到匹配的 `tmd-grammers` 安装包 | 在已激活的环境运行 `python --version`、`python -m pip --version`，核对平台、架构和 Linux 的 glibc 版本。检查所用软件源是否包含锁定的 wheel |
-| 已安装但引擎版本不匹配 | 运行 `python -m pip show tmd-grammers`，与本地 `requirements/engine.txt`（v3.0.0 使用 `requirements-rust.txt`） 对照。回到同一份源码和虚拟环境重新安装依赖，避免混用不同构建的引擎 |
+| 已安装但引擎版本不匹配 | 运行 `python -m pip show tmd-grammers`，与本地 `requirements/engine.txt`（v3.0.0 使用 `requirements-rust.txt`）对照。回到同一份源码和虚拟环境重新安装依赖，避免混用不同构建的引擎 |
 | 安装 Pyrogram 时连接失败 | 运行依赖含固定版本的 GitHub 源码归档。检查安装环境能否访问 GitHub 和 PyPI。下载器的 Telegram 代理仅在程序运行时使用 |
-| 启动后提示配置缺失或无法写入 | 确认当前目录和 `TMD_CONFIG_DIR`，检查文件权限及旧进度。正式版需要手动创建双 YAML。另见[恢复指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery) |
+| 启动后提示配置缺失或无法写入 | 确认当前目录和 `TMD_CONFIG_DIR`，检查文件权限及旧进度。旧版 v3.0.0 需手动创建两个 YAML 文件。另见[恢复指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery) |
 | 网页打不开 | 检查 Web 开关、实际端口和监听地址。macOS 上 5000 可能已被其他服务使用。已有配置需手动换端口并重启 |
 
 <details>

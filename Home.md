@@ -8,9 +8,9 @@ For a new install, pick a platform below and follow the first download guide. Fo
 
 ## 安装 · Install
 
-[正式版 3.0.0 / Release](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0) 需要手动准备配置。下一版预览会在全新目录生成配置和管理密码。
+[正式版 v3.0.1 / Release](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1) 提供 Windows x64 和 Linux、macOS 的 x64 / ARM64 独立包。全新目录首次启动会自动生成配置和 8 位管理密码。旧版 [v3.0.0](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0) 仍需手动配置。
 
-Version 3.0.0 requires manual setup. The next release preview creates a configuration and password on the first run in a fresh directory.
+Version 3.0.1 includes standalone packages for Windows x64, Linux x64 and ARM64, and macOS Intel and Apple silicon. On first launch in a fresh directory, it creates the configuration and an eight-character management password. Version 3.0.0 requires manual setup.
 
 | 平台 · Platform | 中文 | English |
 | --- | --- | --- |

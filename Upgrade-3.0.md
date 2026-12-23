@@ -1,8 +1,8 @@
-# 升级到 3.0
+# 升级到 3.0.1
 
 [English](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0-EN) · [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Docker](#docker) · [验收](#验收) · [回滚](#回滚)
 
-本页从 2.x 升级到[正式版 3.0.0](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0)。已在使用 3.x 的用户也可以用这份清单迁移。**先停旧程序，先备份，再改副本。** 不要在原目录解压覆盖，也不要让两个实例共用一份可写数据。
+本页介绍如何从 2.x 或 3.0.0 升级到[正式版 3.0.1](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1)。已在使用 3.x 的用户也可以用这份清单迁移。**先停旧程序，先备份，再改副本。** 不要在原目录解压覆盖，也不要让两个实例共用一份可写数据。
 
 | 你现在的情况 | 需要重新登录吗 |
 | --- | --- |
@@ -10,11 +10,11 @@
 | 3.x 原机升级，系统账户、授权和配对密钥齐全 | 通常不用。保留原有授权、`sessions/` 和配置 |
 | 更换操作系统或 Windows 用户 | 请在新环境独立登录。不要复制授权后同时运行两份客户端 |
 
-> **已有用户不要用全新安装步骤替代迁移。** 3.0.0 发布包仍需准备配置。新版预览的自动初始化只适用于全新目录。已配置的密码、订阅和下载路径不会自动迁移到另一个空目录。
+> **已有用户不要用全新安装步骤替代迁移。** 3.0.1 的自动初始化只适用于全新目录。已配置的密码、订阅和下载路径不会自动迁移到另一个空目录。
 
 ## 先做一份能还原的备份
 
-1. 记下原版本、启动命令、运行用户、工作目录和最近一条成功下载的消息 ID。先暂停任务或等当前文件结束，再按 Ctrl+C 正常退出，或停止原服务。Docker 在原项目目录执行 `docker compose stop`。
+1. 记下原版本、启动命令、运行用户、工作目录和最近一条成功下载的消息 ID。先暂停任务或等当前文件结束，再按 Ctrl+C 正常退出，或停止原服务。Docker 在原项目目录执行 `docker compose stop`。原来指定过 `-p`、`--project-directory` 或 `-f` 时，每条 Compose 命令都要带上相同参数。
 2. 复制下面的内容到**项目和公开仓库之外**的私有位置。检查副本可以读取。使用自定义存储路径时备份真实目标，包含隐藏文件。
 3. 在**迁移副本**的 `sessions/` 内，仅把下列旧个人账号文件移到备份区。没有的文件跳过。保留 `media_downloader_bot.session` 和其他 Bot 文件。即使只剩一个旧的辅助文件，3.0 也会阻止启动。
 
@@ -39,15 +39,15 @@ media_downloader.session-journal
 
 在原配置的副本上逐项修改。不要整份复制示例覆盖原文件，也不要把已有频道改成 `chat: []`。启动前检查原有转发目标和自动任务，登录后它们可能立即运行。
 
-- **登录**。保留有效的 `api_id` 和 `api_hash`。首次登录使用本人 [Telegram 应用凭据](https://my.telegram.org/apps)。若保留了示例占位值，先删掉这两个占位字段或换成自己的值。启用 Web 时需有独立的 `web_login_secret`。3.0.0 通过界面设置新密码要求至少 12 个字符，新版预览改为至少 8 个字符。程序不会强制更换已有密码。
-- **本机 Web**。3.0.0 的 Windows、源码和 Host 网络部署可用 `enable_web: true`、`web_host: 127.0.0.1` 和 `web_port: 5000`。只通过本机或 SSH 隧道访问。新版 Bridge 的容器内监听地址不同，见[网络指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
+- **登录**。保留有效的 `api_id` 和 `api_hash`。首次登录使用本人 [Telegram 应用凭据](https://my.telegram.org/apps)。若保留了示例占位值，先删掉这两个占位字段或换成自己的值。启用 Web 时需有独立的 `web_login_secret`。3.0.0 通过界面设置新密码要求至少 12 个字符，3.0.1 改为至少 8 个字符。程序不会强制更换已有密码。
+- **本机 Web**。Windows、macOS、Linux、源码和 Host 网络部署可用 `enable_web: true`、`web_host: 127.0.0.1` 和 `web_port: 5000`。只通过本机或 SSH 隧道访问。3.0.1 Bridge 的容器内监听地址不同，见[网络指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
 - **旧字段**。把 `telegram_schedule: legacy` 改为 `priority` 或 `single`。`download_engine` 和 `telegram_backend` 的旧兼容值可以保留，个人账号仍使用 Rust。`proxy` 与 `py_proxy` 冲突时只保留一份正确配置。
 - **保留文件**。重新上传至 Telegram 成功后，3.0 默认保留本地副本。需要清理时再明确设置 `after_upload_telegram_delete: true`。网盘清理是另一个开关。新旧版本行为见[恢复指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery)。
 - **后台运行**。只跑终端批处理或 Bot 的用户可保留 `enable_web: false`。第一次先在可交互的终端完成授权，确认成功再恢复后台服务。
 
 ## Windows
 
-1. 从[发布页](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0)下载 Windows x64 ZIP 和 `SHA256SUMS`，按 [Windows 校验说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows)核对，解压到新的可写目录。保留整个 `tdl` 目录和 `_internal`。
+1. 从[发布页](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1)下载 Windows x64 ZIP 和 `SHA256SUMS`，按 [Windows 校验说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows)核对，解压到新的可写目录。保留整个 `tdl` 目录和 `_internal`。
 2. 将迁移后的配置和 `sessions/` 放在新 `tdl.exe` 旁。沿用原下载目录或复制完整下载树。Windows 原先用源码的用户也可以迁到此包。
 3. 用原 Windows 账户在新 `tdl` 目录打开 PowerShell。先检查，再运行。
 
@@ -56,13 +56,13 @@ media_downloader.session-journal
 .\tdl.exe
 ```
 
-4. 正式版手动打开已配置的管理地址。新版预览支持双击 `tdl.exe` 自动打开本机 Web。需要排查错误时保留 PowerShell 窗口。完成[验收](#验收)再更新快捷方式或计划任务。
+4. 3.0.1 会尝试自动打开本机管理页，若未打开可手动访问配置中的地址。需要排查错误时保留 PowerShell 窗口。完成[验收](#验收)再更新快捷方式或计划任务。
 
 ## macOS
 
-**使用独立包时**，请在首次启动前按[独立包迁移步骤](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages#迁移已有安装)恢复配置和数据。以下命令适用于 v3.0.0 正式版源码。
+**使用 3.0.1 独立包时**，请在首次启动前按[独立包迁移步骤](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages#迁移已有安装)恢复配置和数据。以下命令适用于 v3.0.1 正式版源码。
 
-下载 [3.0.0 源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip) 并解压到新目录。当前用户需安装兼容的 CPython 3.11–3.15，支持 Apple Silicon 和 Intel。把迁移副本放在 `media_downloader.py` 旁。以原用户进入新目录执行：
+下载 [3.0.1 源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.1.zip) 并解压到新目录。当前用户需安装兼容的 CPython 3.11–3.15，支持 Apple Silicon 和 Intel。把迁移副本放在 `media_downloader.py` 旁。以原用户进入新目录执行以下命令。
 
 ```sh
 python3 --version
@@ -76,9 +76,9 @@ python3 -m venv .venv
 
 ## Linux
 
-**使用独立包时**，请在首次启动前按[独立包迁移步骤](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages#迁移已有安装)恢复配置和数据。以下命令适用于 v3.0.0 正式版源码。
+**使用 3.0.1 独立包时**，请在首次启动前按[独立包迁移步骤](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages#迁移已有安装)恢复配置和数据。以下命令适用于 v3.0.1 正式版源码。
 
-下载同一份[源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip)，支持 x86_64 或 arm64、glibc 2.28+。先停止旧的 systemd 服务、计划任务或终端进程。用实际运行服务的账户进入新目录，放好配置副本、会话和下载树。虚拟环境需使用 CPython 3.11–3.15。
+下载同一份[源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.1.zip)，支持 x86_64 或 arm64、glibc 2.28+。先停止旧的 systemd 服务、计划任务或终端进程。用实际运行服务的账户进入新目录，放好配置副本、会话和下载树。虚拟环境需使用 CPython 3.11–3.15。
 
 ```sh
 python3 --version
@@ -92,13 +92,20 @@ python3 -m venv .venv
 
 ## Docker
 
+**3.0.0 升级到 3.0.1**。先按上文停机备份，包括 `/state`、`/keys`、`/app/sessions` 对应的卷。保留原项目名、卷名、绑定目录、`TMD_CONFIG_DIR` 和网络模式。原先使用 `network_mode: host` 时，继续使用原 `web_port`。只需把原服务的镜像行改为 `image: tangyoha/telegram_media_downloader:3.0.1`，然后跳到下面的「拉取和启动」。不要用新安装的 `docker/quick.yaml` 覆盖原部署。
+
+### 从 2.x 迁移
+
 **先确认真实挂载。** [2.2.6 示例](https://github.com/tangyoha/telegram_media_downloader/blob/v2.2.6/docker-compose.yaml)将 `./sessions` 绑定到 `/app/sessions`，[3.0.0 示例](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/docker-compose.yaml)改用命名卷。直接替换文件可能让原 Bot 会话从容器中消失。
 
 1. 在原目录记下 Compose 项目名、服务名、旧镜像标签和实际镜像 ID，保留旧镜像以便回滚。停机后备份主机目录和卷。若旧版本只在容器内保存了 `/app/bot.yaml`，重建前先从已停止的旧容器复制出来，检查后再放到新版的 `/app/sessions/bot.yaml`。
-2. 在原 Compose 文件副本里合并 [3.0.0 配置](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/docker-compose.yaml)。保留项目名、原目录和自定义绑定。增加并持久化 `state:/state`、`keys:/keys`，保留 `/app/sessions` 的数据来源。对应命名卷要在文件顶层的 `volumes` 声明。不要执行 `docker compose down -v`。
+2. 在原 Compose 文件副本里合并匹配原网络的 3.0.1 配置，参照 [Bridge](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.1/docker-compose.yaml) 或 [Host](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.1/docker/host.yaml)。保留项目名、原目录和自定义绑定。增加并持久化 `state:/state`、`keys:/keys`，保留 `/app/sessions` 的数据来源。对应命名卷要在文件顶层的 `volumes` 声明。不要执行 `docker compose down -v`。
 3. 原来使用 `./sessions` 时，最简单的做法是**继续使用原绑定**，仅移开上文列出的旧个人会话。若确实要迁入新卷，先备份，使用空的目标卷，按下文可选步骤复制。不能让两个挂载同时指向 `/app/sessions`。
-4. 3.0.0 使用 `network_mode: host`。删除旧的 `ports` 映射。原来浏览器访问 8050 时可把 `web_port` 设为 8050。代理地址随网络模式核对。Docker Desktop 的 Host 模式有版本要求，见 [Docker 安装说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
-5. 在原项目目录、使用原项目名逐条执行。镜像应固定为 `tangyoha/telegram_media_downloader:3.0.0`。
+4. 原来用 Host 时保留 `network_mode: host`，直接使用 `web_port`，省略 `ports`。原来用 Bridge 时，沿用宿主机端口，例如在 `.env` 设置 `TMD_WEB_PORT=8050`。照 3.0.1 的 Bridge 示例配置回环绑定与端口环境变量。启用 Web 时在容器内设 `web_host: 0.0.0.0`，`web_port` 与 `TMD_WEB_INTERNAL_PORT` 一致，默认 5000。详见[网络说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
+
+### 拉取和启动
+
+在原项目目录、使用原项目名逐条执行。镜像应固定为 `tangyoha/telegram_media_downloader:3.0.1`。
 
 ```sh
 docker compose config --quiet
@@ -123,12 +130,12 @@ docker compose run --rm --no-deps -v "$PWD/sessions:/old:ro" telegram_media_down
 
 </details>
 
-使用 Web 的用户可以直接启动。仅终端登录时，先按 [Docker 教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)完成一次交互式授权。
+使用 Web 的用户可以直接启动。仅终端登录且尚未授权时，先运行 `docker compose run --rm --no-deps telegram_media_downloader python -m tmd_grammers.login --config config.yaml`。若配置目录为 `/app/settings`，将参数改为 `--config /app/settings/config.yaml`。
 
 ```sh
-docker compose up -d --no-build --pull never
+docker compose up -d --no-build
 docker compose ps -a
-docker compose logs --tail=50 telegram_media_downloader
+docker compose logs --tail=60 telegram_media_downloader
 ```
 
 ## 验收

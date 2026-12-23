@@ -17,8 +17,8 @@ Start with the step that fails. The browser’s connection to the web console an
 
 | Installation | Browser address and port changes |
 | --- | --- |
-| Native preview on Windows, macOS or Linux | Check the `Web:` line in the startup terminal. A fresh installation allows local access only. If another service already uses port 5000, as can happen on macOS, the first launch selects and saves an available port. Existing configurations keep their own port |
-| Preview Docker bridge, including quick start | Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) by default. To change it, set `TMD_WEB_PORT=15000` in `.env` in the host project directory, run `up -d` with the original Compose file and open [http://127.0.0.1:15000/](http://127.0.0.1:15000/). Docker port conflicts require a manual port change |
+| Native 3.0.1 on Windows, macOS or Linux | Check the `Web:` line in the startup terminal. A fresh installation allows local access only. If another service already uses port 5000, as can happen on macOS, the first launch selects and saves an available port. Existing configurations keep their own port |
+| 3.0.1 Docker bridge, including quick start | Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) by default. To change it, set `TMD_WEB_PORT=15000` in `.env` in the host project directory, run `up -d --no-build` with the original Compose file and open [http://127.0.0.1:15000/](http://127.0.0.1:15000/). Docker port conflicts require a manual port change |
 | Native v3.0.0, Docker host networking in v3.0.0 or existing host setups | Check `enable_web: true` and set a web password. Use `web_host: 127.0.0.1` for local access. After setting `web_port: 15000`, restart the downloader and visit port 15000 |
 
 **Bridge networking allows different host and container ports.** For example, you can publish 15000 on the host while keeping `web_host: 0.0.0.0` and `web_port: 5000` inside the container. For an existing custom internal port, `TMD_WEB_INTERNAL_PORT` in `.env` must match `web_port`. Keep Compose’s host binding on `127.0.0.1` and use an up-to-date Docker Engine. See [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/#publishing-ports).
@@ -46,7 +46,7 @@ For example, if your Docker Desktop host runs a SOCKS5 proxy on 7897, a bridge c
 extra_hosts: ["host.docker.internal:host-gateway"]
 ```
 
-Run `up -d` with the same Compose file again. For quick start, use `docker compose --project-directory . -f docker/quick.yaml up -d`. The gateway mapping only resolves the name. The proxy must also listen on a host interface the container can reach. Use a firewall to limit the clients that can connect. Keep the proxy off the public internet.
+Run `up -d --no-build` with the same Compose file again. Use `docker compose up -d --no-build` for the standalone quick start or `docker compose --project-directory . -f docker/quick.yaml up -d --no-build` from the source tree. The gateway mapping only resolves the name. The proxy must also listen on a host interface the container can reach. Use a firewall to limit the clients that can connect. Keep the proxy off the public internet.
 
 Telegram sign-in, downloads, reconnections and bot commands share the Telegram proxy. Supported schemes are `socks5`, `socks4` and `http` (CONNECT). Re-enter any required credentials after changing servers. SOCKS4 accepts only a user ID. When switching back to a direct connection manually, check both `proxy` and the legacy `py_proxy` to avoid stale or conflicting settings. See [Configuration](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN).
 
@@ -66,7 +66,7 @@ Leave the SSH connection open and visit [http://127.0.0.1:5000/](http://127.0.0.
 
 Use a native installation or host networking. Restrict the firewall to trusted devices, set `web_host: 0.0.0.0` and restart. From another device, use the host’s actual private IPv4 address, for example `http://192.168.1.7:5000/`. Direct LAN access over HTTP accepts `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. Enter a numeric IP address.
 
-**HTTP sends web passwords, login codes and session data in plain text.** Keep the management port off the public internet. The preview’s bridge mode supports local access only. Use SSH for remote access. For host networking the preview source includes a standalone `docker/host.yaml` with individual file mounts. Before changing an existing quick installation, back up and review the directory mounts in the [Docker guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English).
+**HTTP sends web passwords, login codes and session data in plain text.** Keep the management port off the public internet. Bridge mode in 3.0.1 supports local access only. Use SSH for remote access. For host networking the 3.0.1 source tree includes a standalone `docker/host.yaml` with individual file mounts. Before changing an existing quick installation, back up and review the directory mounts in the [Docker guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English).
 
 ### Use an existing HTTPS reverse proxy
 
@@ -86,7 +86,7 @@ Replace the example domain with your own. Use only `https://`, the host and any 
 | Symptom | What to check |
 | --- | --- |
 | v3.0.0 returns `invalid_origin` after mapping container ports | Use that release’s host configuration. It also checks the connection’s loopback address, so matching the ports alone may still fail |
-| Preview bridge returns `invalid_origin` | Use `127.0.0.1` or `localhost` with the published host port in the browser. The container needs one private IPv4 default gateway and accepts only loopback or that gateway as the connecting peer. Keep the host binding local and omit HTTPS proxy settings |
+| 3.0.1 bridge returns `invalid_origin` | Use `127.0.0.1` or `localhost` with the published host port in the browser. Check that `TMD_WEB_PUBLISHED_PORT` matches that port. The container needs one private IPv4 default gateway and accepts only loopback or that gateway as the connecting peer. Keep the host binding local and omit HTTPS proxy settings |
 | Direct HTTP or HTTPS requests are rejected | Direct HTTP rejects `Forwarded` and `X-Forwarded-*` headers. For HTTPS check the proxy’s actual source address, browser origin, `Host` and `X-Forwarded-Proto` |
 | `cross_site` or `csrf` | Open the correct address directly in a new tab, reload and unlock. Avoid reusing sessions across different ports, domains or embedded pages |
 

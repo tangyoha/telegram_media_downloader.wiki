@@ -6,28 +6,25 @@
 
 ## 1. 找到适用的包
 
-[正式版 v3.0.0](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0) 只发布了 Windows 独立包。要在 Mac 或 Linux 上使用该正式版，请选[源码安装](https://github.com/tangyoha/telegram_media_downloader/wiki/Source)或 [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
+从[正式版 v3.0.1](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1) 下载下表中的一个压缩包和配套的 [SHA256SUMS](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.1/SHA256SUMS) 校验文件。
 
-- **正式包**。在[发布页](https://github.com/tangyoha/telegram_media_downloader/releases)展开目标版本的 Assets。若有下表中匹配的 `.tar.gz`，下载它和同一版本的 `SHA256SUMS`。GitHub 自动生成的 `Source code` 是源码。
-- **预览包**。登录 GitHub，在 [Application CI](https://github.com/tangyoha/telegram_media_downloader/actions/workflows/ci.yml?query=branch%3Amaster) 选择一次通过的 `master` 构建。在 Artifacts 下载 `release-files`，先解压外层 ZIP。里面有五个平台的包和一份校验清单。普通分支的构建产物保留 1 天，过期后请选择更新的成功构建。
-
-**按下载来源区分版本。** 预览包文件名也可能包含 `3.0.0`。不要将不同构建的压缩包和校验文件混用。
-
-| 系统 | 处理器 | 文件名后缀 |
+| 系统 | 处理器 | 下载 |
 | --- | --- | --- |
-| Linux | x86_64 | `-linux-x64.tar.gz` |
-| Linux | aarch64 或 arm64 | `-linux-arm64.tar.gz` |
-| macOS | Intel | `-macos-x64.tar.gz` |
-| macOS | Apple 芯片 | `-macos-arm64.tar.gz` |
+| Linux | x86_64 | [telegram-media-downloader-3.0.1-linux-x64.tar.gz](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.1/telegram-media-downloader-3.0.1-linux-x64.tar.gz) |
+| Linux | aarch64 或 arm64 | [telegram-media-downloader-3.0.1-linux-arm64.tar.gz](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.1/telegram-media-downloader-3.0.1-linux-arm64.tar.gz) |
+| macOS | Intel | [telegram-media-downloader-3.0.1-macos-x64.tar.gz](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.1/telegram-media-downloader-3.0.1-macos-x64.tar.gz) |
+| macOS | Apple 芯片 | [telegram-media-downloader-3.0.1-macos-arm64.tar.gz](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.1/telegram-media-downloader-3.0.1-macos-arm64.tar.gz) |
 
 Linux 可运行 `uname -m` 查看架构，运行 `getconf GNU_LIBC_VERSION` 确认 glibc 为 2.28 或更高版本。Mac 请在「关于本机」查看芯片。当前 macOS 包未经 Apple Developer ID 签名或公证。若系统阻止启动，可用[源码安装](https://github.com/tangyoha/telegram_media_downloader/wiki/Source)。
+
+> [正式版 v3.0.0](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0) 只发布了 Windows 独立包。要在 Mac 或 Linux 上使用该正式版，请选[源码安装](https://github.com/tangyoha/telegram_media_downloader/wiki/Source)或 [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
 
 ## 2. 校验、解压、启动
 
 将选好的压缩包和同一次构建的 `SHA256SUMS` 放在新的可写目录。在该目录打开终端，把第一行改为实际文件名。下面仅校验选中的文件。
 
 ```sh
-archive='telegram-media-downloader-VERSION-linux-x64.tar.gz'
+archive='telegram-media-downloader-3.0.1-linux-x64.tar.gz'
 if command -v sha256sum >/dev/null; then
   sha256sum "$archive"
 else
@@ -51,7 +48,7 @@ tar -xzf "$archive" && cd tdl && ./tdl --check-runtime
 ## 3. 打开管理页
 
 1. 保留终端窗口，手动打开终端显示的地址。远程服务器请用 [SSH 隧道](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
-2. 预览版全新启动会在 `tdl` 目录创建 `config.yaml` 和 `data.yaml`。用 `web_login_secret` 的 8 位随机值解锁。已有配置沿用原密码。
+2. 在全新目录首次启动时，v3.0.1 会在 `tdl` 目录创建 `config.yaml` 和 `data.yaml`。用 `config.yaml` 中 `web_login_secret` 的 8 位随机密码解锁。已有配置沿用原密码。
 3. 按[第一次下载](https://github.com/tangyoha/telegram_media_downloader/wiki/First-Download)登录并创建任务。默认文件保存在 `tdl/downloads/`。下次进入同一 `tdl` 目录运行 `./tdl` 即可。
 
 ## 迁移已有安装

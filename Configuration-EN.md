@@ -2,22 +2,22 @@
 
 [中文](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration) · [Home](https://github.com/tangyoha/telegram_media_downloader/wiki/Home) · [Download tasks](https://github.com/tangyoha/telegram_media_downloader/wiki/Download-Guide-EN) · [Networking](https://github.com/tangyoha/telegram_media_downloader/wiki/Network-EN) · [Recovery](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery-EN)
 
-For browser downloads, start with step 1. To read a channel automatically on startup, add a rule from step 2. The remaining sections cover optional settings. This guide uses **v3.0.0** as its baseline and calls out changes in later source builds.
+For browser downloads, start with step 1. To read a channel automatically on startup, add a rule from step 2. The remaining sections cover optional settings. This guide covers **v3.0.1** and includes manual setup for v3.0.0.
 
 ## 1. Enable browser sign-in
 
-Check which version you installed. **A fresh installation of the later preview starts without copying templates.** Existing settings, passwords and read positions are preserved. For an upgrade, see [Upgrade to 3.0](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0-EN).
+Check which version you installed. **A fresh installation of v3.0.1 starts without copying templates.** Existing settings, passwords and read positions are preserved. For an upgrade, see [Upgrade to 3.0](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0-EN).
 
 | Version | First launch and management password |
 | --- | --- |
-| Later preview, fresh installation | On all platforms the first normal launch creates `config.yaml`, `data.yaml` and a random eight-character management password. It enables Web with an empty `chat` list. Password changes through the web app require at least eight characters |
-| Published v3.0.0 | For a fresh installation, save the [minimal template](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/config.example.yaml) as `config.yaml` and the [retry template](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/data.example.yaml) as `data.yaml`. The Windows bundle includes both templates. Enable Web manually and set a unique password. Changing it through the web app requires at least 12 characters |
+| v3.0.1, fresh installation | On all platforms the first normal launch creates `config.yaml`, `data.yaml` and a random eight-character management password. It enables Web with an empty `chat` list. Password changes through the web app require at least eight characters |
+| v3.0.0 | For a fresh installation, save the [minimal template](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/config.example.yaml) as `config.yaml` and the [retry template](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/data.example.yaml) as `data.yaml`. The Windows bundle includes both templates. Enable Web manually and set a unique password. Changing it through the web app requires at least 12 characters |
 
-Find the preview's initial password in `web_login_secret` in `config.yaml`. Check the working directory for regular installations or `./settings/config.yaml` on the host for Docker quick setup. Fresh native and source installations bind only to `127.0.0.1`. They try port 5000 first and choose a free port if it is busy. Use the actual startup URL. The [Windows bundle](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows-EN) tries to open your browser on normal startup and stores the configuration next to `tdl.exe` by default. Keep the file and screenshots containing passwords private.
+Find the initial v3.0.1 password in `web_login_secret` in `config.yaml`. Check the working directory for regular installations or `./settings/config.yaml` on the host for Docker quick setup. Fresh native and source installations bind only to `127.0.0.1`. They try port 5000 first and choose a free port if it is busy. Use the actual startup URL. The [Windows bundle](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows-EN) tries to open your browser on normal startup and stores the configuration next to `tdl.exe` by default. Keep the file and screenshots containing passwords private.
 
 ### Edit existing settings
 
-Copy only the settings you need from the [full reference](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/config.full.example.yaml). Keep the generated password and port.
+Copy only the settings you need from the [full reference](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.1/examples/config.full.example.yaml). Keep the generated password and port.
 
 - `config.yaml` stores settings and each channel's read position. `data.yaml` stores retries. Both files must be writable. Setting `TMD_CONFIG_DIR` changes the directory used for these two files.
 - Stop the downloader before editing by hand. Use spaces for indentation, declare each key once per section and write booleans as unquoted `true` or `false`. Merge the examples below into your existing configuration by replacing matching keys.
@@ -37,7 +37,7 @@ web_port: 5000
 
 The v3.0.0 template leaves Web off by default. When enabled, omitting `web_host` binds to `0.0.0.0`. For the example above, open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) locally, enter your [API ID and API Hash](https://my.telegram.org/apps) in Settings and sign in by QR code or phone. Locking the page ends only the current browser session.
 
-**Docker bridge mode in the later preview** generates `web_host: 0.0.0.0`. If reusing the example above, change the bind address to match. Keep the container's `web_port: 5000` and select the local port with `TMD_WEB_PORT` in the project's `.env`. Compose publishes only to host loopback. The 3.0.0 image does not include this mode. See [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) and [network settings](https://github.com/tangyoha/telegram_media_downloader/wiki/Network-EN).
+**Docker bridge mode in v3.0.1** generates `web_host: 0.0.0.0`. If reusing the example above, change the bind address to match. Keep the container's `web_port: 5000` and select the local port with `TMD_WEB_PORT` in the project's `.env`. Compose publishes only to host loopback. The 3.0.0 image does not include this mode. See [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) and [network settings](https://github.com/tangyoha/telegram_media_downloader/wiki/Network-EN).
 
 | Goal | Settings |
 | --- | --- |

@@ -2,23 +2,23 @@
 
 [中文](https://github.com/tangyoha/telegram_media_downloader/wiki/First-Download) · [Installation and upgrades](https://github.com/tangyoha/telegram_media_downloader/wiki/Home) · [Networking](https://github.com/tangyoha/telegram_media_downloader/wiki/Network-EN)
 
-For one message, leave `chat: []` in place. You can skip bots and channel subscriptions. Have a working Telegram account and your [API ID and API Hash](https://my.telegram.org/apps) ready. The screenshots show the next release preview. For the 3.0.0 release, start with [installation](https://github.com/tangyoha/telegram_media_downloader/wiki/Home).
-
-**The v3.0.0 release uses Chinese controls.** Look for 解锁 (Unlock), 设置应用凭证 (Set up API credentials) and 账号与通用 (Account & general). For a download, select 新建任务 → 下载 → 创建任务 (New task → Download → Create task).
+For one message, leave `chat: []` in place. You can skip bots and channel subscriptions. Have a working Telegram account and your [API ID and API Hash](https://my.telegram.org/apps) ready. This guide covers [v3.0.1](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.1). If you need to install it, start with [installation](https://github.com/tangyoha/telegram_media_downloader/wiki/Home).
 
 ## 1. Open the local web app
 
 | Setup | Where to find the address and password |
 | --- | --- |
-| Windows preview bundle | Extract the ZIP and double-click `tdl.exe`. The browser opens automatically. Look in `config.yaml` next to the executable |
+| [Windows x64](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows-EN) | Extract the ZIP and double-click `tdl.exe`. The browser opens automatically. Look in `config.yaml` next to the executable |
 | [Linux or macOS archive](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN) | In the extracted `tdl` folder, run `./tdl`. Open the printed URL and use `web_login_secret` in the adjacent `config.yaml` |
-| macOS or Linux preview source | Read the URL and configuration path in the terminal. Setup tries port 5000 first |
-| Docker quick setup | Use the host port shown in the logs. Read `settings/config.yaml`. See [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) for file permissions |
-| Version 3.0.0 or an existing setup | Use the configured address and password. If the web app is off, [enable it first](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) |
+| [Source](https://github.com/tangyoha/telegram_media_downloader/wiki/Source-EN) | Read the URL and configuration path in the terminal. Setup tries port 5000 first |
+| Docker quick setup | Run `docker compose logs --tail=60` in your quick setup directory and open the URL shown. Read `settings/config.yaml`. See [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) for file permissions |
+| v3.0.0 or an existing setup | Use the configured address and password. If the web app is off, [enable it first](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) |
 
-Find `web_login_secret`. Enter just its value without quotation marks. The preview generates a random eight-character password on a fresh install. This unlocks the web app. Telegram may ask for a separate verification code and two-step password.
+Find `web_login_secret`. Enter just its value without quotation marks. Version 3.0.1 generates a random eight-character password on a fresh install. This unlocks the web app. Telegram may ask for a separate verification code and two-step password.
 
 ![Unlocking the local web app](images/unlock-en.png)
+
+> **The v3.0.0 release uses Chinese controls.** Look for 解锁 (Unlock), 设置应用凭证 (Set up API credentials) and 账号与通用 (Account & general). For a download, select 新建任务 → 下载 → 创建任务 (New task → Download → Create task).
 
 ## 2. Connect Telegram
 
@@ -38,7 +38,7 @@ Only enter credentials on a device you control. Keep keys, codes, QR images, con
 2. Paste a message link you can access, such as `https://t.me/minios_news/354`. Select **Create task**.
 3. Select the task to see progress and details. When its status is **Completed**, open the matching subfolder of `downloads/`. The default Docker mount maps `/app/downloads` to the project's `downloads/` directory on the host.
 
-In the preview, the language menu changes the current browser only. Choose **Use browser language** to restore automatic detection. [Downloader and bot messages](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) have their own language setting.
+In v3.0.1, the language menu changes the current browser only. Choose **Use browser language** to restore automatic detection. [Downloader and bot messages](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) have their own language setting.
 
 ## 4. Come back later
 

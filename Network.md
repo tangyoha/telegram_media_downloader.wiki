@@ -17,8 +17,8 @@
 
 | 运行方式 | 浏览器地址和换端口的方法 |
 | --- | --- |
-| Windows、macOS 或 Linux 直接运行预览版 | 先看启动终端的 `Web:` 地址。新安装默认仅本机访问。首次生成配置时若 5000 已被占用，例如 macOS 上已有其他服务，程序会选一个可用端口并保存。已有配置继续使用原端口 |
-| 预览版 Docker Bridge，包括快速启动 | 默认 [http://127.0.0.1:5000/](http://127.0.0.1:5000/)。在宿主机项目目录的 `.env` 设 `TMD_WEB_PORT=15000`，重新执行原 Compose 的 `up -d`，再访问 [http://127.0.0.1:15000/](http://127.0.0.1:15000/)。Docker 发布端口冲突时需要手动换端口 |
+| Windows、macOS 或 Linux 直接运行 3.0.1 | 先看启动终端的 `Web:` 地址。新安装默认仅本机访问。首次生成配置时若 5000 已被占用，例如 macOS 上已有其他服务，程序会选一个可用端口并保存。已有配置继续使用原端口 |
+| 3.0.1 Docker Bridge，包括快速启动 | 默认 [http://127.0.0.1:5000/](http://127.0.0.1:5000/)。在宿主机项目目录的 `.env` 设 `TMD_WEB_PORT=15000`，重新执行原 Compose 的 `up -d --no-build`，再访问 [http://127.0.0.1:15000/](http://127.0.0.1:15000/)。Docker 发布端口冲突时需要手动换端口 |
 | v3.0.0 原生或 Docker Host，以及已有的 Host 安装 | 确认 `enable_web: true` 并配置管理密码。本机访问建议 `web_host: 127.0.0.1`。端口设为 `web_port: 15000` 时重启下载器，再用浏览器访问 15000 |
 
 **Bridge 的内外端口可以不同**。例如宿主机发布 15000，容器仍保留 `web_host: 0.0.0.0` 和 `web_port: 5000`。使用原有自定义容器端口时，`.env` 中的 `TMD_WEB_INTERNAL_PORT` 必须与 `web_port` 相同。保留 Compose 在宿主机的 `127.0.0.1` 绑定，使用更新的 Docker Engine，参阅 [Docker 端口发布说明](https://docs.docker.com/engine/network/port-publishing/#publishing-ports)。
@@ -46,7 +46,7 @@
 extra_hosts: ["host.docker.internal:host-gateway"]
 ```
 
-使用原 Compose 文件重新执行 `up -d`。例如快速启动版用 `docker compose --project-directory . -f docker/quick.yaml up -d`。网关映射只解决主机名解析。代理还需监听容器能到达的宿主机接口，并用防火墙限制来源。不要向公网开放代理。
+使用原 Compose 文件重新执行 `up -d --no-build`。单文件快速启动使用 `docker compose up -d --no-build`，源码项目使用 `docker compose --project-directory . -f docker/quick.yaml up -d --no-build`。网关映射只解决主机名解析。代理还需监听容器能到达的宿主机接口，并用防火墙限制来源。不要向公网开放代理。
 
 登录、下载、重连和 Bot 共用 Telegram 代理。支持 `socks5`、`socks4` 和 `http`（CONNECT）。更换服务器后重新填写需要的认证信息，SOCKS4 只支持用户 ID。手动切回直连时同时检查 `proxy` 和旧的 `py_proxy`，避免残留或冲突。详见[配置说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration)。
 
@@ -66,7 +66,7 @@ ssh -N -L 127.0.0.1:5000:127.0.0.1:5000 user@server
 
 使用原生运行或 Host 网络。限制防火墙只允许可信设备，再设置 `web_host: 0.0.0.0` 并重启。在另一台设备用宿主机实际的私有 IPv4 地址，例如 `http://192.168.1.7:5000/`。直接 HTTP 的局域网检查接受 `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`，请使用数字 IP。
 
-**HTTP 会明文传输管理密码、验证码和会话信息。** 不要把管理端口暴露到公网。预览版 Bridge 只支持本机访问，远程管理可沿用 SSH。需要 Host 部署时，预览源码提供独立的 `docker/host.yaml`，它使用单文件挂载。已有快速安装切换前请先备份并核对目录挂载，见 [Docker 指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
+**HTTP 会明文传输管理密码、验证码和会话信息。** 不要把管理端口暴露到公网。3.0.1 Bridge 只支持本机访问，远程管理可沿用 SSH。需要 Host 部署时，3.0.1 源码提供独立的 `docker/host.yaml`，它使用单文件挂载。已有快速安装切换前请先备份并核对目录挂载，见 [Docker 指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
 
 ### 已有 HTTPS 反向代理
 
@@ -86,7 +86,7 @@ web_trusted_proxies: ["127.0.0.1/32"]
 | 现象 | 处理方式 |
 | --- | --- |
 | v3.0.0 映射容器端口后出现 `invalid_origin` | 使用匹配该版本的 Host 配置。旧版还会检查来源是否为回环，只把两个端口改成相同可能仍失败 |
-| 预览版 Bridge 返回 `invalid_origin` | 核对浏览器用的是 `127.0.0.1` 或 `localhost` 与宿主机发布端口。容器需有唯一的私有 IPv4 默认网关，只接受回环或该网关的连接。保留本机端口绑定，勿混加 HTTPS 代理字段 |
+| 3.0.1 Bridge 返回 `invalid_origin` | 核对浏览器用的是 `127.0.0.1` 或 `localhost` 与宿主机发布端口。`TMD_WEB_PUBLISHED_PORT` 必须与宿主机发布端口一致。容器需有唯一的私有 IPv4 默认网关，只接受回环或该网关的连接。保留本机端口绑定，勿混加 HTTPS 代理字段 |
 | 直接 HTTP 或 HTTPS 被拒绝 | 直接 HTTP 不接受 `Forwarded` 或 `X-Forwarded-*` 头。HTTPS 检查代理实际来源、浏览器地址、`Host` 和 `X-Forwarded-Proto` 是否一致 |
 | 出现 `cross_site` 或 `csrf` | 用正确地址直接打开一个新标签页，重新载入并解锁。避免在不同端口、域名或内嵌页面间复用旧会话 |
 

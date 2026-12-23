@@ -2,22 +2,22 @@
 
 [English](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) · [首页](https://github.com/tangyoha/telegram_media_downloader/wiki/Home) · [下载任务](https://github.com/tangyoha/telegram_media_downloader/wiki/Download-Guide) · [网络](https://github.com/tangyoha/telegram_media_downloader/wiki/Network) · [升级与恢复](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery)
 
-想用浏览器贴链接下载，先完成第 1 步。要让程序启动后自动读频道，再添加第 2 步的规则。其余配置按需选用。本文以 **v3.0.0** 为基础，后续源码中的变化单独标明。
+想用浏览器贴链接下载，先完成第 1 步。要让程序启动后自动读频道，再添加第 2 步的规则。其余配置按需选用。本文适用于 **v3.0.1**，也保留了 v3.0.0 的手动设置方法。
 
 ## 1. 让浏览器可以登录
 
-先看你安装的版本。**后续预览版全新安装可以直接启动，不必先复制模板。** 已有配置、管理密码和读取进度会保留。升级时请看 [3.0 升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0)。
+先看你安装的版本。**v3.0.1 全新安装可以直接启动，不必先复制模板。** 已有配置、管理密码和读取进度会保留。升级时请看 [3.0 升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0)。
 
 | 版本 | 首次运行与管理密码 |
 | --- | --- |
-| 后续预览版，新安装 | 各平台首次正常启动会生成 `config.yaml`、`data.yaml` 和随机 8 位管理密码，开启 Web，保留空的 `chat` 列表。修改管理密码时，Web 界面要求至少 8 个字符 |
-| 已发布的 v3.0.0 | 首次安装时，把[最小模板](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/config.example.yaml)和[进度模板](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/data.example.yaml)分别保存为 `config.yaml` 和 `data.yaml`。Windows 包已附带模板。手动开启 Web 并设置独立密码。通过 Web 改密时至少 12 个字符 |
+| v3.0.1，新安装 | 各平台首次正常启动会生成 `config.yaml`、`data.yaml` 和随机 8 位管理密码，开启 Web，保留空的 `chat` 列表。修改管理密码时，Web 界面要求至少 8 个字符 |
+| v3.0.0 | 首次安装时，把[最小模板](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/config.example.yaml)和[进度模板](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/data.example.yaml)分别保存为 `config.yaml` 和 `data.yaml`。Windows 包已附带模板。手动开启 Web 并设置独立密码。通过 Web 改密时至少 12 个字符 |
 
-预览版初始管理密码在 `config.yaml` 的 `web_login_secret` 中。普通安装查看工作目录，Docker 快速部署查看宿主机的 `./settings/config.yaml`。原生或源码新安装仅监听 `127.0.0.1`，优先使用 5000 端口，若端口已占用则选择可用端口。以实际启动地址为准。[Windows 免安装包](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows) 正常启动时会尝试自动打开浏览器，配置文件默认在 `tdl.exe` 旁。请勿分享该文件或包含密码的截图。
+v3.0.1 的初始管理密码在 `config.yaml` 的 `web_login_secret` 中。普通安装查看工作目录，Docker 快速部署查看宿主机的 `./settings/config.yaml`。原生或源码新安装仅监听 `127.0.0.1`，优先使用 5000 端口，若端口已占用则选择可用端口。以实际启动地址为准。[Windows 免安装包](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows) 正常启动时会尝试自动打开浏览器，配置文件默认在 `tdl.exe` 旁。请勿分享该文件或包含密码的截图。
 
 ### 编辑已有设置
 
-按需从[完整模板](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/examples/config.full.example.yaml)复制选项，保留已生成的密码与端口。
+按需从[完整模板](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.1/examples/config.full.example.yaml)复制选项，保留已生成的密码与端口。
 
 - `config.yaml` 保存设置和各频道的读取位置。`data.yaml` 保存重试记录。两个文件都要能写入。指定 `TMD_CONFIG_DIR` 后，程序会从该目录读取这两个文件。
 - 手工编辑前先停机。同一级键只写一次，用空格缩进，布尔值写成不带引号的 `true` 或 `false`。本页的示例可合并到原配置，请替换已有的同名项。
@@ -37,7 +37,7 @@ web_port: 5000
 
 v3.0.0 模板默认关闭 Web。启用后，省略 `web_host` 会监听 `0.0.0.0`。按上例配置时，本机打开 [http://127.0.0.1:5000/](http://127.0.0.1:5000/)，在「设置」填入自己的 [API ID 和 API Hash](https://my.telegram.org/apps)，按提示扫码或用手机号登录。锁定网页只结束当前浏览器的管理会话。
 
-**后续预览版 Docker Bridge 模式**自动生成的配置使用 `web_host: 0.0.0.0`。若沿用上例，需同步改为该值。保留容器内的 `web_port: 5000`，通过项目 `.env` 的 `TMD_WEB_PORT` 选择本机端口。Compose 只向宿主机回环地址发布。此模式不随 3.0.0 镜像提供。详见 [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker) 和[网络设置](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
+**v3.0.1 Docker Bridge 模式**自动生成的配置使用 `web_host: 0.0.0.0`。若沿用上例，需同步改为该值。保留容器内的 `web_port: 5000`，通过项目 `.env` 的 `TMD_WEB_PORT` 选择本机端口。Compose 只向宿主机回环地址发布。此模式不随 3.0.0 镜像提供。详见 [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker) 和[网络设置](https://github.com/tangyoha/telegram_media_downloader/wiki/Network)。
 
 | 想完成的操作 | 配置方法 |
 | --- | --- |
