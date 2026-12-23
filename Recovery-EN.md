@@ -106,7 +106,7 @@ If neither operation works, back up and plan to migrate existing files and check
 docker compose -f docker-compose.yaml -f docker-compose.media.yaml config --quiet
 ```
 
-This command applies to the v3.0.0 host file or the default bridge file in later source builds. **For a standalone host deployment in later source builds**, replace the first option with `-f docker-compose.host.yaml`. Keep the two main files separate. See the [Docker guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English).
+The command above is for v3.0.0. With the current source, run from the project root and append `-f docker/media.yaml` to the file options for your existing deployment. To check a quick installation, use `docker compose --project-directory . -f docker/quick.yaml -f docker/media.yaml config --quiet`. Keep the same options when managing the service. See the [Docker guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English).
 
 ## Startup or access problems after upgrading
 

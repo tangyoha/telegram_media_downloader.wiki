@@ -104,7 +104,7 @@ For terminal batches only, follow [Configuration](https://github.com/tangyoha/te
 | Symptom | What to check |
 | --- | --- |
 | No matching distribution for `tmd-grammers` | In the activated environment, run `python --version` and `python -m pip --version`. Check the platform, architecture and Linux glibc version. Verify that your package index has the pinned wheel |
-| The engine version does not match | Run `python -m pip show tmd-grammers` and compare the version with your local `requirements-rust.txt`. Reinstall from the same checkout and virtual environment to avoid mixing builds |
+| The engine version does not match | Run `python -m pip show tmd-grammers` and compare the version with your local `requirements/engine.txt` (`requirements-rust.txt` on v3.0.0). Reinstall from the same checkout and virtual environment to avoid mixing builds |
 | Pyrogram installation cannot connect | The dependencies include a pinned GitHub source archive. Check access to both GitHub and PyPI from the installation environment. The Telegram proxy is used at runtime |
 | Missing configuration or files cannot be written | Check the current directory, `TMD_CONFIG_DIR`, permissions and existing progress. The release needs two manually prepared YAML files. See [Recovery](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery-EN) |
 | The browser cannot connect | Check whether Web is enabled, the actual port and bind address. Another service may use port 5000 on macOS. For existing configurations, edit the port and restart |
@@ -138,11 +138,11 @@ Prepare the configuration as described in step 4, then start with `python media_
 Use a separate, fresh virtual environment. In step 3, use the following approach for the candidate. Download and extract `tmd-wheels` and `tmd-native` from the same reviewed [engine CI run](https://github.com/tangyoha/tmd-grammers/actions/workflows/ci.yml). Select a wheel matching the version pinned by your checkout, operating system and architecture. Verify its filename and SHA-256 against `tmd-native/SHA256SUMS`. Put only that verified wheel in `wheelhouse/`.
 
 ```sh
-python -m pip install -r runtime-requirements.txt
-python -m pip install --only-binary=:all: --no-index --find-links=wheelhouse -r requirements-rust.txt
+python -m pip install -r requirements/runtime.txt
+python -m pip install --only-binary=:all: --no-index --find-links=wheelhouse -r requirements/engine.txt
 python media_downloader.py --check-runtime
 ```
 
-When switching between builds of the same version, remove stale candidates from the wheel directory and add `--no-cache-dir --force-reinstall` to the second install command. For a local Docker image, choose the Linux wheel matching the container architecture and run `docker compose build --build-arg TMD_WHEEL_SOURCE=candidate` from the source root. See [Contributing](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/CONTRIBUTING.md) for tests and frontend builds.
+When switching between builds of the same version, remove stale candidates from the wheel directory and add `--no-cache-dir --force-reinstall` to the second install command. For a local Docker image, choose the Linux wheel matching the container architecture and run `docker compose build --build-arg TMD_WHEEL_SOURCE=candidate` from the source root. See [Contributing](https://github.com/tangyoha/telegram_media_downloader/blob/master/.github/CONTRIBUTING.md) for tests and frontend builds.
 
 </details>

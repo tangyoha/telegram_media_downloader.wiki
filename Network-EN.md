@@ -46,7 +46,7 @@ For example, if your Docker Desktop host runs a SOCKS5 proxy on 7897, a bridge c
 extra_hosts: ["host.docker.internal:host-gateway"]
 ```
 
-Run `up -d` with the same Compose file again. For quick start, use `docker compose -f docker-compose.quick.yaml up -d`. The gateway mapping only resolves the name. The proxy must also listen on a host interface the container can reach. Use a firewall to limit the clients that can connect. Keep the proxy off the public internet.
+Run `up -d` with the same Compose file again. For quick start, use `docker compose --project-directory . -f docker/quick.yaml up -d`. The gateway mapping only resolves the name. The proxy must also listen on a host interface the container can reach. Use a firewall to limit the clients that can connect. Keep the proxy off the public internet.
 
 Telegram sign-in, downloads, reconnections and bot commands share the Telegram proxy. Supported schemes are `socks5`, `socks4` and `http` (CONNECT). Re-enter any required credentials after changing servers. SOCKS4 accepts only a user ID. When switching back to a direct connection manually, check both `proxy` and the legacy `py_proxy` to avoid stale or conflicting settings. See [Configuration](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN).
 
@@ -66,7 +66,7 @@ Leave the SSH connection open and visit [http://127.0.0.1:5000/](http://127.0.0.
 
 Use a native installation or host networking. Restrict the firewall to trusted devices, set `web_host: 0.0.0.0` and restart. From another device, use the host’s actual private IPv4 address, for example `http://192.168.1.7:5000/`. Direct LAN access over HTTP accepts `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. Enter a numeric IP address.
 
-**HTTP sends web passwords, login codes and session data in plain text.** Keep the management port off the public internet. The preview’s bridge mode supports local access only. Use SSH for remote access. For host networking the preview source includes a standalone `docker-compose.host.yaml` with individual file mounts. Before changing an existing quick installation, back up and review the directory mounts in the [Docker guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English).
+**HTTP sends web passwords, login codes and session data in plain text.** Keep the management port off the public internet. The preview’s bridge mode supports local access only. Use SSH for remote access. For host networking the preview source includes a standalone `docker/host.yaml` with individual file mounts. Before changing an existing quick installation, back up and review the directory mounts in the [Docker guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English).
 
 ### Use an existing HTTPS reverse proxy
 

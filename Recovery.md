@@ -106,7 +106,7 @@ chat:
 docker compose -f docker-compose.yaml -f docker-compose.media.yaml config --quiet
 ```
 
-这条命令适用于 v3.0.0 的 Host 文件或后续源码的默认 Bridge 文件。**后续源码的独立 Host 部署**将第一项改为 `-f docker-compose.host.yaml`，不要把两个主文件叠在一起。具体步骤见 [Docker 教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
+上面的命令用于 v3.0.0。使用当前源码时，在项目根目录沿用原来的主文件，在其后加上 `-f docker/media.yaml`。例如，快速启动版可用 `docker compose --project-directory . -f docker/quick.yaml -f docker/media.yaml config --quiet` 检查。后续管理命令也要保留这组参数。具体步骤见 [Docker 教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
 
 ## 升级后无法启动或访问
 

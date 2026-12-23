@@ -104,7 +104,7 @@ python media_downloader.py
 | 现象 | 检查方法 |
 | --- | --- |
 | 找不到匹配的 `tmd-grammers` 安装包 | 在已激活的环境运行 `python --version`、`python -m pip --version`，核对平台、架构和 Linux 的 glibc 版本。检查所用软件源是否包含锁定的 wheel |
-| 已安装但引擎版本不匹配 | 运行 `python -m pip show tmd-grammers`，与本地 `requirements-rust.txt` 对照。回到同一份源码和虚拟环境重新安装依赖，避免混用不同构建的引擎 |
+| 已安装但引擎版本不匹配 | 运行 `python -m pip show tmd-grammers`，与本地 `requirements/engine.txt`（v3.0.0 使用 `requirements-rust.txt`） 对照。回到同一份源码和虚拟环境重新安装依赖，避免混用不同构建的引擎 |
 | 安装 Pyrogram 时连接失败 | 运行依赖含固定版本的 GitHub 源码归档。检查安装环境能否访问 GitHub 和 PyPI。下载器的 Telegram 代理仅在程序运行时使用 |
 | 启动后提示配置缺失或无法写入 | 确认当前目录和 `TMD_CONFIG_DIR`，检查文件权限及旧进度。正式版需要手动创建双 YAML。另见[恢复指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Recovery) |
 | 网页打不开 | 检查 Web 开关、实际端口和监听地址。macOS 上 5000 可能已被其他服务使用。已有配置需手动换端口并重启 |
@@ -138,11 +138,11 @@ python media_downloader.py --check-runtime
 使用独立的全新虚拟环境。在第 3 步用以下方式安装候选引擎。先从同一次已审核的[引擎 CI 构建](https://github.com/tangyoha/tmd-grammers/actions/workflows/ci.yml)下载 `tmd-wheels` 和 `tmd-native` 两个产物并解压。按当前源码锁定的版本、操作系统和架构选择 wheel，用 `tmd-native/SHA256SUMS` 核对文件名与 SHA-256。只将通过校验的目标 wheel 放入 `wheelhouse/`。
 
 ```sh
-python -m pip install -r runtime-requirements.txt
-python -m pip install --only-binary=:all: --no-index --find-links=wheelhouse -r requirements-rust.txt
+python -m pip install -r requirements/runtime.txt
+python -m pip install --only-binary=:all: --no-index --find-links=wheelhouse -r requirements/engine.txt
 python media_downloader.py --check-runtime
 ```
 
-切换同版本的候选构建时，清理候选目录中不再使用的 wheel，并在第二条安装命令加上 `--no-cache-dir --force-reinstall`。本地构建 Docker 镜像要选择匹配容器架构的 Linux wheel，再在源码根目录运行 `docker compose build --build-arg TMD_WHEEL_SOURCE=candidate`。测试和前端构建方式见[贡献指南](https://github.com/tangyoha/telegram_media_downloader/blob/v3.0.0/CONTRIBUTING.md)。
+切换同版本的候选构建时，清理候选目录中不再使用的 wheel，并在第二条安装命令加上 `--no-cache-dir --force-reinstall`。本地构建 Docker 镜像要选择匹配容器架构的 Linux wheel，再在源码根目录运行 `docker compose build --build-arg TMD_WHEEL_SOURCE=candidate`。测试和前端构建方式见[贡献指南](https://github.com/tangyoha/telegram_media_downloader/blob/master/.github/CONTRIBUTING.md)。
 
 </details>

@@ -46,7 +46,7 @@
 extra_hosts: ["host.docker.internal:host-gateway"]
 ```
 
-使用原 Compose 文件重新执行 `up -d`。例如快速启动版用 `docker compose -f docker-compose.quick.yaml up -d`。网关映射只解决主机名解析。代理还需监听容器能到达的宿主机接口，并用防火墙限制来源。不要向公网开放代理。
+使用原 Compose 文件重新执行 `up -d`。例如快速启动版用 `docker compose --project-directory . -f docker/quick.yaml up -d`。网关映射只解决主机名解析。代理还需监听容器能到达的宿主机接口，并用防火墙限制来源。不要向公网开放代理。
 
 登录、下载、重连和 Bot 共用 Telegram 代理。支持 `socks5`、`socks4` 和 `http`（CONNECT）。更换服务器后重新填写需要的认证信息，SOCKS4 只支持用户 ID。手动切回直连时同时检查 `proxy` 和旧的 `py_proxy`，避免残留或冲突。详见[配置说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration)。
 
@@ -66,7 +66,7 @@ ssh -N -L 127.0.0.1:5000:127.0.0.1:5000 user@server
 
 使用原生运行或 Host 网络。限制防火墙只允许可信设备，再设置 `web_host: 0.0.0.0` 并重启。在另一台设备用宿主机实际的私有 IPv4 地址，例如 `http://192.168.1.7:5000/`。直接 HTTP 的局域网检查接受 `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`，请使用数字 IP。
 
-**HTTP 会明文传输管理密码、验证码和会话信息。** 不要把管理端口暴露到公网。预览版 Bridge 只支持本机访问，远程管理可沿用 SSH。需要 Host 部署时，预览源码提供独立的 `docker-compose.host.yaml`，它使用单文件挂载。已有快速安装切换前请先备份并核对目录挂载，见 [Docker 指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
+**HTTP 会明文传输管理密码、验证码和会话信息。** 不要把管理端口暴露到公网。预览版 Bridge 只支持本机访问，远程管理可沿用 SSH。需要 Host 部署时，预览源码提供独立的 `docker/host.yaml`，它使用单文件挂载。已有快速安装切换前请先备份并核对目录挂载，见 [Docker 指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker)。
 
 ### 已有 HTTPS 反向代理
 
