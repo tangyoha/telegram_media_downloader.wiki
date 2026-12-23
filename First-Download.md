@@ -35,7 +35,7 @@
 2. 粘贴你有权访问的消息链接，例如 `https://t.me/minios_news/354`。点击「创建任务」。
 3. 在列表里选择任务，查看进度与详情。看到「已完成」后打开 `downloads/` 下的对应子目录。默认 Docker 挂载把容器的 `/app/downloads` 映射到宿主机项目的 `downloads/`。
 
-右上角语言菜单只影响当前浏览器。选「跟随浏览器」可恢复自动识别。下载器和 Bot 的消息语言在[配置](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration)中单独设置。
+预览版右上角的语言菜单只影响当前浏览器。选「跟随浏览器」可恢复自动识别。下载器和 Bot 的消息语言在[配置](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration)中单独设置。
 
 ## 4. 下次打开
 

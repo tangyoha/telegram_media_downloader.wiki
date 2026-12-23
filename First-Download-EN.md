@@ -4,6 +4,8 @@
 
 For one message, leave `chat: []` in place. You can skip bots and channel subscriptions. Have a working Telegram account and your [API ID and API Hash](https://my.telegram.org/apps) ready. The screenshots show the next release preview. For the 3.0.0 release, start with [installation](https://github.com/tangyoha/telegram_media_downloader/wiki/Home).
 
+**Version 3.0.0 uses Chinese controls.** Look for 解锁 (Unlock), 设置应用凭证 (Set up API credentials) and 账号与通用 (Account & general). For a download, select 新建任务 → 下载 → 创建任务 (New task → Download → Create task).
+
 ## 1. Open the local web app
 
 | Setup | Where to find the address and password |
@@ -35,7 +37,7 @@ Only enter credentials on a device you control. Keep keys, codes, QR images, con
 2. Paste a message link you can access, such as `https://t.me/minios_news/354`. Select **Create task**.
 3. Select the task to see progress and details. When its status is **Completed**, open the matching subfolder of `downloads/`. The default Docker mount maps `/app/downloads` to the project's `downloads/` directory on the host.
 
-The language menu changes the current browser only. Choose **Use browser language** to restore automatic detection. [Downloader and bot messages](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) have their own language setting.
+In the preview, the language menu changes the current browser only. Choose **Use browser language** to restore automatic detection. [Downloader and bot messages](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) have their own language setting.
 
 ## 4. Come back later
 
