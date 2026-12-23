@@ -60,6 +60,8 @@ media_downloader.session-journal
 
 ## macOS
 
+**使用独立包时**，请在首次启动前按[独立包迁移步骤](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages#迁移已有安装)恢复配置和数据。以下命令适用于 v3.0.0 正式版源码。
+
 下载 [3.0.0 源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip) 并解压到新目录。当前用户需安装兼容的 CPython 3.11–3.15，支持 Apple Silicon 和 Intel。把迁移副本放在 `media_downloader.py` 旁。以原用户进入新目录执行：
 
 ```sh
@@ -73,6 +75,8 @@ python3 -m venv .venv
 若 5000 已被占用，在配置中选空闲的 `web_port`，浏览器同步换端口。使用 launchd 时，验收后再修改启动路径、解释器和工作目录。保持原用户与 HOME。
 
 ## Linux
+
+**使用独立包时**，请在首次启动前按[独立包迁移步骤](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages#迁移已有安装)恢复配置和数据。以下命令适用于 v3.0.0 正式版源码。
 
 下载同一份[源码](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip)，支持 x86_64 或 arm64、glibc 2.28+。先停止旧的 systemd 服务、计划任务或终端进程。用实际运行服务的账户进入新目录，放好配置副本、会话和下载树。虚拟环境需使用 CPython 3.11–3.15。
 

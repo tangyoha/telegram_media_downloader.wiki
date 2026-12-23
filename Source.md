@@ -2,6 +2,8 @@
 
 [English](https://github.com/tangyoha/telegram_media_downloader/wiki/Source-EN) · [首页](https://github.com/tangyoha/telegram_media_downloader/wiki/Home) · [Windows 免安装包](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows) · [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker) · [3.0 升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0)
 
+已下载文件名包含 `-linux-` 或 `-macos-` 的独立包？请按[免安装包教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages)操作，包内已包含 Python 和 Rust 引擎。
+
 本页适合希望在本机虚拟环境中运行下载器的用户。普通安装会下载匹配平台的 Rust 引擎和所需的 Python 依赖，项目自带构建好的网页资源。无需先配置 Rust 或 Node.js 工具链。
 
 **已有下载记录、授权或配置时**，先看[升级指南](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0)。保留原工作目录和启动账户，停机后备份配置、进度、授权、密钥、会话和下载目录。请勿把旧配置替换成模板。

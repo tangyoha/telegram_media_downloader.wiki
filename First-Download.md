@@ -9,6 +9,7 @@
 | 安装方式 | 地址和管理密码 |
 | --- | --- |
 | Windows 预览包 | 解压，双击 `tdl.exe`。浏览器自动打开，密码在旁边的 `config.yaml` |
+| [Linux / macOS 独立包](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages) | 在解压后的 `tdl` 目录运行 `./tdl`，打开终端显示的地址，在同目录 `config.yaml` 中查看 `web_login_secret` |
 | macOS / Linux 预览源码 | 终端显示实际地址和配置文件位置，首次优先使用端口 5000 |
 | Docker 快速部署 | 使用日志显示的宿主机端口。打开 `settings/config.yaml`。权限不足请看 [Docker 教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker) |
 | 3.0.0 正式版或已有安装 | 使用原配置的地址和密码。Web 默认关闭时按[配置教程](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration)启用 |

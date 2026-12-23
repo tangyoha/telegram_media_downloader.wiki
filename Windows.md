@@ -8,20 +8,22 @@
 
 | 你手里的版本 | 从哪里开始 |
 | --- | --- |
-| 要下载正式版，或已下载 `telegram-media-downloader-3.0.0-windows-x64.zip` | 按第 1、2 步校验并解压，再按第 3 步手动配置 |
-| 已取得包含首次自动配置功能的预览包 | 按该构建提供的校验信息核对包，完整解压后直接看第 4 步。正式版链接只提供 v3.0.0 |
+| 从 v3.0.0 正式发布页下载的 Windows 包 | 按第 1、2 步校验并解压，再按第 3 步手动配置 |
+| 已取得包含首次自动配置功能的预览包 | 用同次构建的文件完成第 1、2 步，跳过手动配置，直接看第 4 步 |
 
-## 1. 下载并校验 v3.0.0
+## 1. 下载并校验 ZIP
 
 从[同一条发布记录](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0)下载 [Windows x64 压缩包](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.0/telegram-media-downloader-3.0.0-windows-x64.zip) 和 [SHA256SUMS](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.0/SHA256SUMS)，保存在同一目录。保留原文件名，注意浏览器可能添加 `(1)` 或 `.txt` 后缀。
+
+需要预览版时，按[构建产物下载说明](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages)获取 `release-files`，解压外层压缩包，取其中的 Windows x64 ZIP 和配套的 `SHA256SUMS`。预览包可能与正式包同名，请分目录存放。把下方的 `$zip` 换成手里的实际文件名。
 
 在该目录打开 PowerShell，执行以下命令。它会计算 ZIP 的 SHA-256，并与校验文件中的摘要和文件名一起比对。
 
 ```powershell
 $zip = 'telegram-media-downloader-3.0.0-windows-x64.zip'
 $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash
-$expected = (Get-Content -LiteralPath .\SHA256SUMS -Raw -ErrorAction Stop).Trim()
-if ($expected -eq "$hash  $zip") { 'SHA-256 OK' } else { throw 'SHA-256 mismatch' }
+$entry = @(Get-Content -LiteralPath .\SHA256SUMS -ErrorAction Stop | Where-Object { $_.EndsWith("  $zip") })
+if ($entry.Count -eq 1 -and $entry[0] -eq "$hash  $zip") { 'SHA-256 OK' } else { throw 'SHA-256 mismatch' }
 ```
 
 看到 `SHA-256 OK` 再解压。若报错，检查目录、原始文件名和版本是否一致。仍不匹配时停止使用该压缩包，从同一发布页重新下载两份文件。

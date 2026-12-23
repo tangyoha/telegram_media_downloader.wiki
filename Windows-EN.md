@@ -8,20 +8,22 @@ The bundle includes the Python runtime, Rust download engine and web assets. On 
 
 | Your version | Where to start |
 | --- | --- |
-| You want the stable release or already have `telegram-media-downloader-3.0.0-windows-x64.zip` | Verify and extract it in steps 1 and 2, then configure it manually in step 3 |
-| You already have a preview bundle that supports automatic setup | Verify it using the information supplied with that build. Extract the full bundle and go to step 4. The release links below provide only v3.0.0 |
+| You downloaded the ZIP from the official v3.0.0 release page | Verify and extract it in steps 1 and 2, then configure it manually in step 3 |
+| You already have a preview bundle that supports automatic setup | Verify and extract it in steps 1 and 2 using files from the same build. Skip the manual setup and go to step 4 |
 
-## 1. Download and verify v3.0.0
+## 1. Download and verify the ZIP
 
 Download the [Windows x64 ZIP](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.0/telegram-media-downloader-3.0.0-windows-x64.zip) and [SHA256SUMS](https://github.com/tangyoha/telegram_media_downloader/releases/download/v3.0.0/SHA256SUMS) from the [same release](https://github.com/tangyoha/telegram_media_downloader/releases/tag/v3.0.0). Save both in one folder. Keep the original filenames and watch for suffixes such as `(1)` or `.txt` added by the browser.
+
+For a preview, follow the [CI download instructions](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN) and choose the Windows x64 ZIP from the extracted `release-files` artifact. Use the `SHA256SUMS` beside it. A preview can share the v3.0.0 filename. Keep builds separate and set `$zip` below to the actual ZIP filename.
 
 Open PowerShell in that folder. These commands calculate the ZIP's SHA-256 and compare both the digest and filename with the checksum file.
 
 ```powershell
 $zip = 'telegram-media-downloader-3.0.0-windows-x64.zip'
 $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash
-$expected = (Get-Content -LiteralPath .\SHA256SUMS -Raw -ErrorAction Stop).Trim()
-if ($expected -eq "$hash  $zip") { 'SHA-256 OK' } else { throw 'SHA-256 mismatch' }
+$entry = @(Get-Content -LiteralPath .\SHA256SUMS -ErrorAction Stop | Where-Object { $_.EndsWith("  $zip") })
+if ($entry.Count -eq 1 -and $entry[0] -eq "$hash  $zip") { 'SHA-256 OK' } else { throw 'SHA-256 mismatch' }
 ```
 
 Wait for `SHA-256 OK` before extracting. If verification fails, check the folder, original filenames and version. If the mismatch persists, leave the archive unopened and download both files again from the same release page.

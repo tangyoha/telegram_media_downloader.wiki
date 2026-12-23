@@ -60,6 +60,8 @@ Edit a copy of your original configuration one setting at a time. Keep your exis
 
 ## macOS
 
+**Using a standalone archive?** Follow the [package migration guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN#migrate-an-existing-installation) before the first launch. The steps below are for the v3.0.0 source release.
+
 Download the [3.0.0 source archive](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip) and extract it into a new directory. Install a compatible CPython version from 3.11 through 3.15 for the current user. Both Apple Silicon and Intel Macs are supported. Place the migration copy alongside `media_downloader.py`. Use the original OS account to run these commands in the new directory.
 
 ```sh
@@ -73,6 +75,8 @@ python3 -m venv .venv
 If port 5000 is busy, set `web_port` to an available port and use that port in the browser. If you use launchd, verify the upgrade before updating the startup path, interpreter and working directory. Keep the same user and `HOME`.
 
 ## Linux
+
+**Using a standalone archive?** Follow the [package migration guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN#migrate-an-existing-installation) before the first launch. The steps below are for the v3.0.0 source release.
 
 Download the same [source archive](https://github.com/tangyoha/telegram_media_downloader/archive/refs/tags/v3.0.0.zip). Supported systems use x86_64 or arm64 with glibc 2.28 or later. Stop the old systemd service, scheduled job or terminal process first. Use the account that runs the service to enter the new directory and put your configuration copies, sessions and download tree in place. Use CPython 3.11 through 3.15 for the virtual environment.
 

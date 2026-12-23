@@ -15,7 +15,8 @@ Version 3.0.0 requires manual setup. The next release preview creates a configur
 | 平台 · Platform | 中文 | English |
 | --- | --- | --- |
 | Windows x64 | [下载、校验与启动](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows) | [Download, verify and launch](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows-EN) |
-| macOS · Linux | [源码与 Python 环境](https://github.com/tangyoha/telegram_media_downloader/wiki/Source) | [Python and source setup](https://github.com/tangyoha/telegram_media_downloader/wiki/Source-EN) |
+| Linux · macOS · .tar.gz | [选择、校验与启动独立包](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages) | [Choose, verify and start a native package](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN) |
+| macOS · Linux · Python | [源码与 Python 环境](https://github.com/tangyoha/telegram_media_downloader/wiki/Source) | [Python and source setup](https://github.com/tangyoha/telegram_media_downloader/wiki/Source-EN) |
 | Docker | [Compose 安装](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker) · [群晖 NAS](https://github.com/tangyoha/telegram_media_downloader/wiki/使用群晖的docker安装-telegram_media_downloader) | [Docker Compose](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) |
 | 2.x → 3.0 | [四平台升级与回滚](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0) | [Upgrade and rollback](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0-EN) |
 

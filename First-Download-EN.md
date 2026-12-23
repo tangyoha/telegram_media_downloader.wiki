@@ -4,13 +4,14 @@
 
 For one message, leave `chat: []` in place. You can skip bots and channel subscriptions. Have a working Telegram account and your [API ID and API Hash](https://my.telegram.org/apps) ready. The screenshots show the next release preview. For the 3.0.0 release, start with [installation](https://github.com/tangyoha/telegram_media_downloader/wiki/Home).
 
-**Version 3.0.0 uses Chinese controls.** Look for 解锁 (Unlock), 设置应用凭证 (Set up API credentials) and 账号与通用 (Account & general). For a download, select 新建任务 → 下载 → 创建任务 (New task → Download → Create task).
+**The v3.0.0 release uses Chinese controls.** Look for 解锁 (Unlock), 设置应用凭证 (Set up API credentials) and 账号与通用 (Account & general). For a download, select 新建任务 → 下载 → 创建任务 (New task → Download → Create task).
 
 ## 1. Open the local web app
 
 | Setup | Where to find the address and password |
 | --- | --- |
 | Windows preview bundle | Extract the ZIP and double-click `tdl.exe`. The browser opens automatically. Look in `config.yaml` next to the executable |
+| [Linux or macOS archive](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN) | In the extracted `tdl` folder, run `./tdl`. Open the printed URL and use `web_login_secret` in the adjacent `config.yaml` |
 | macOS or Linux preview source | Read the URL and configuration path in the terminal. Setup tries port 5000 first |
 | Docker quick setup | Use the host port shown in the logs. Read `settings/config.yaml`. See [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) for file permissions |
 | Version 3.0.0 or an existing setup | Use the configured address and password. If the web app is off, [enable it first](https://github.com/tangyoha/telegram_media_downloader/wiki/Configuration-EN) |

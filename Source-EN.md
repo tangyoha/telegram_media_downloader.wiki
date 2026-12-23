@@ -2,6 +2,8 @@
 
 [中文](https://github.com/tangyoha/telegram_media_downloader/wiki/Source) · [Home](https://github.com/tangyoha/telegram_media_downloader/wiki/Home) · [Windows bundle](https://github.com/tangyoha/telegram_media_downloader/wiki/Windows-EN) · [Docker](https://github.com/tangyoha/telegram_media_downloader/wiki/Docker-English) · [Upgrade to 3.0](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0-EN)
 
+If you downloaded a Linux or macOS application archive, follow the [native package guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Native-Packages-EN). The package includes Python and the Rust worker.
+
 This guide runs the downloader in a local Python virtual environment. A regular installation downloads the matching Rust engine and Python dependencies. The project includes built web assets. No Rust or Node.js toolchain is required.
 
 **Already have download history, authorization or settings?** Start with the [upgrade guide](https://github.com/tangyoha/telegram_media_downloader/wiki/Upgrade-3.0-EN). Keep the original working directory and operating system account. Stop the app and back up settings, progress, authorization, keys, sessions and downloads. Keep existing configuration files intact.
